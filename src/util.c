@@ -4,7 +4,6 @@
 #include "file.h"
 
 #include <getopt.h>
-#include <sys/sysinfo.h>
 
 #define SHORT_OPTS "aA:bcghjmno:rsSOw"
 

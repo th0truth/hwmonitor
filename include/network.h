@@ -1,10 +1,5 @@
 #pragma once
 
-#ifdef __cplusplus
-extern "C" {
-#endif /* __cplusplus */
-
-#include <stdint.h>
 #include <cJSON.h>
 
 #define MAX_NETWORKS 32
@@ -22,7 +17,3 @@ Network *network_get_info(const char *interface);
 Network **network_get_all(int *count);
 void free_network(Network *net);
 void free_networks(Network **networks, int count);
-
-#ifdef __cplusplus
-}
-#endif /* __cplusplus */

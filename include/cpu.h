@@ -1,9 +1,5 @@
 #pragma once
 
-#ifdef __cplusplus
-extern "C" {
-#endif /* __cplusplus */
-
 #include <stdint.h>
 #include <stdbool.h>
 #include <cJSON.h>
@@ -41,7 +37,3 @@ cJSON *cpu_to_json_obj(const CPU *cpu);
 CPU *cpu_get_info(void);
 
 void free_cpu(CPU *cpu);
-
-#ifdef __cplusplus
-}
-#endif /* __cplusplus */

@@ -1,10 +1,5 @@
 #pragma once
 
-#ifdef __cplusplus
-extern "C" {
-#endif /* __cplusplus */
-
-#include <inttypes.h>
 #include <cJSON.h>
 
 #define MAX_GPUS 16
@@ -35,7 +30,3 @@ GPU **gpu_get_all(int *count);
 void free_gpu(GPU *gpu);
 void free_gpus(GPU **gpus, int count);
 cJSON *gpu_to_json_obj(const GPU *gpu);
-
-#ifdef __cplusplus
-}
-#endif /* __cplusplus */

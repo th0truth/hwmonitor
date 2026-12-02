@@ -120,6 +120,8 @@ cpu_get_total_freq_mhz(uint16_t core_id, const char *filename)
     return khz / 1000.0f;
 }
 
+
+
 static char *
 cpu_get_arch(const char *flags)
 {
