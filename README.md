@@ -4,7 +4,7 @@
 
 # hwmonitor
 
-Lightweight hardware discovery and telemetry engine for Linux systems written in C11.
+Lightweight hardware discovery tool for GNU/Linux systems written in C.
 
 [![CI](https://github.com/th0truth/hwmonitor/actions/workflows/ci.yaml/badge.svg)](https://github.com/th0truth/hwmonitor/actions/workflows/ci.yaml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -18,11 +18,10 @@ Lightweight hardware discovery and telemetry engine for Linux systems written in
 ## Features
 
 - **Direct Kernel Querying**: Direct parsing of `sysfs` and `procfs` for minimal overhead and low latency.
-- **Hardware Coverage**: CPU, RAM, Multi-GPU configurations, Storage (NVMe, SSD, HDD), Mainboard (DMI/SMBIOS), Network interfaces, Battery, and OS info.
+- **Hardware**: CPU, RAM, Multi-GPU configurations, Storage (NVMe, SSD, HDD), Mainboard (DMI/SMBIOS), Network interfaces, Battery, and OS info.
 - **Output Modes**: Formatted terminal output with ANSI color styling or structured JSON.
 - **Live Watch Mode**: Real-time periodic monitoring (`--watch`).
 - **AI Diagnostics**: Natural language telemetry analysis powered by Groq API (`--ai`).
-- **Zero Heavy Dependencies**: Pure C11 codebase with embedded `cJSON` and `libcurl` for API requests.
 
 ## Requirements and Build
 
@@ -48,8 +47,9 @@ sudo dnf install gcc make libcurl-devel
 ### Build and Install
 
 ```bash
-git clone https://github.com/th0truth/hwmonitor.git
+git clone --recursive https://github.com/th0truth/hwmonitor.git
 cd hwmonitor
+
 make
 sudo make install
 ```
@@ -143,22 +143,6 @@ hwmonitor --cpu --ram --serial /dev/ttyUSB0 --watch
 | Swap Total      : 8.00 GiB
 | Swap Free       : 8.00 GiB
 ╰─
-```
-
-### JSON
-
-```json
-{
-  "schema_version": 1,
-  "tool": "hwmonitor",
-  "cpu": {
-    "vendor": "AuthenticAMD",
-    "model_name": "AMD Ryzen 7 7800X3D 8-Core Processor",
-    "arch": "x86_64",
-    "total_cores": 8,
-    "total_threads": 16
-  }
-}
 ```
 
 ## License
