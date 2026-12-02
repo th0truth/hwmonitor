@@ -1,9 +1,5 @@
 #pragma once
 
-#ifdef __cplusplus
-extern "C" {
-#endif /* __cplusplus */
-
 #include <inttypes.h>
 #include <cJSON.h>
 
@@ -27,7 +23,3 @@ typedef struct {
 BATTERY *battery_get_info(void);
 void free_battery(BATTERY *battery);
 cJSON *battery_to_json_obj(const BATTERY *battery);
-
-#ifdef __cplusplus
-}
-#endif /* __cplusplus */

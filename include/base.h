@@ -1,9 +1,5 @@
 #pragma once
 
-#ifdef __cplusplus
-extern "C" {
-#endif /* __cplusplus */
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -32,8 +28,5 @@ extern "C" {
         }                                                     \
                                                               \
         free(items);                                          \
-    }                                                           \
-    
-#ifdef __cplusplus
-}
-#endif /* __cplusplus */
+    }
+                                               

@@ -1,9 +1,5 @@
 #pragma once
 
-#ifdef __cplusplus
-extern "C" {
-#endif /* __cplusplus */
-
 #include <cJSON.h>
 
 typedef struct {
@@ -19,7 +15,3 @@ typedef struct {
 MAINBOARD *mainboard_get_info(void);
 void free_mainboard(MAINBOARD *mainboard);
 cJSON *mainboard_to_json_obj(const MAINBOARD *mainboard);
-
-#ifdef __cplusplus
-}
-#endif /* __cplusplus */

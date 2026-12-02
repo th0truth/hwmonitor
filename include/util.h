@@ -1,9 +1,5 @@
 #pragma once
 
-#ifdef __cplusplus
-extern "C" {
-#endif /* __cplusplus */
-
 #include "base.h"
 #include "os.h"
 #include "cpu.h"
@@ -56,7 +52,3 @@ void output_plaintext(const SystemHardware *hw);
 
 void parse_arguments(int argc, char **argv, Config *config);
 void print_usage(const char *prog_name);
-
-#ifdef __cplusplus
-}
-#endif /* __cplusplus */
