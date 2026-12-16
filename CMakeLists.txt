@@ -21,6 +21,7 @@ add_executable(hwmonitor
     src/serial.c
     src/theme.c
     src/util.c
+    src/json.c
     src/api/groq.c
     src/api/http.c
     src/linux/file.c
@@ -49,6 +50,7 @@ target_include_directories(hwmonitor PRIVATE
 )
 
 target_link_libraries(hwmonitor PRIVATE
+    CURL::libcurl
     ftxui::screen
     ftxui::dom
     ftxui::component
