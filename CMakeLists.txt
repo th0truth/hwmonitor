@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.4)
+cmake_minimum_required(VERSION 3.25)
 
 project(
     hwmonitor
@@ -7,16 +7,25 @@ project(
     LANGUAGES C CXX
 )
 
-include(FetchContent)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/build)
 
-FetchContent_Declare(ftxui
-  GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI
-  GIT_TAG v7.0.3
-)
-FetchContent_MakeAvailable(ftxui)
+option(ENABLE_TUI "Build with FTXUI dashboard" ON)
 
-add_executable(hwmonitor
-    src/hwmonitor.c
+find_package(CURL REQUIRED)
+
+if(ENABLE_TUI)
+    include(FetchContent)
+
+    FetchContent_Declare(
+        ftxui
+        GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI
+        GIT_TAG v7.0.3
+    )
+
+    FetchContent_MakeAvailable(ftxui)
+endif()
+
+add_library(hwmonitor_core STATIC
     src/display.c
     src/serial.c
     src/theme.c
@@ -34,24 +43,43 @@ add_executable(hwmonitor
     src/linux/hardware/os.c
     src/linux/hardware/ram.c
     src/linux/hardware/storage.c
-    src/tui/tui_main.cpp
     vendor/cJSON/cJSON.c
 )
 
-find_package(CURL REQUIRED)
-
-target_include_directories(hwmonitor PRIVATE
+target_include_directories(hwmonitor_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${CMAKE_CURRENT_SOURCE_DIR}/src
-    ${CMAKE_CURRENT_SOURCE_DIR}/src/tui
     ${CMAKE_CURRENT_SOURCE_DIR}/src/api
     ${CMAKE_CURRENT_SOURCE_DIR}/src/linux
     ${CMAKE_CURRENT_SOURCE_DIR}/vendor/cJSON
 )
 
-target_link_libraries(hwmonitor PRIVATE
+target_link_libraries(hwmonitor_core PUBLIC
     CURL::libcurl
-    ftxui::screen
-    ftxui::dom
-    ftxui::component
 )
+
+add_executable(hwmonitor
+    src/hwmonitor.c
+)
+
+target_link_libraries(hwmonitor PRIVATE
+    hwmonitor_core
+)
+
+if(ENABLE_TUI)
+    add_executable(hwmonitor-tui
+        src/tui/hwmonitor_tui.cpp
+        src/tui/dashboard.cpp
+    )
+
+    target_include_directories(hwmonitor-tui PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/tui
+    )
+
+    target_link_libraries(hwmonitor-tui PRIVATE
+        hwmonitor_core
+        ftxui::screen
+        ftxui::dom
+        ftxui::component
+    )
+endif()

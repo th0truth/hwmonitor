@@ -157,13 +157,6 @@ all: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/th0truth/code/Projects/hwmonitor/CMakeFiles 0
 .PHONY : all
 
-# The main codegen target
-codegen: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/th0truth/code/Projects/hwmonitor/CMakeFiles /home/th0truth/code/Projects/hwmonitor//CMakeFiles/progress.marks
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 codegen
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/th0truth/code/Projects/hwmonitor/CMakeFiles 0
-.PHONY : codegen
-
 # The main clean target
 clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 clean
@@ -189,6 +182,19 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named hwmonitor_core
+
+# Build rule for target.
+hwmonitor_core: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 hwmonitor_core
+.PHONY : hwmonitor_core
+
+# fast build rule for target.
+hwmonitor_core/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/build
+.PHONY : hwmonitor_core/fast
+
+#=============================================================================
 # Target rules for targets named hwmonitor
 
 # Build rule for target.
@@ -200,6 +206,19 @@ hwmonitor: cmake_check_build_system
 hwmonitor/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/build
 .PHONY : hwmonitor/fast
+
+#=============================================================================
+# Target rules for targets named hwmonitor-tui
+
+# Build rule for target.
+hwmonitor-tui: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 hwmonitor-tui
+.PHONY : hwmonitor-tui
+
+# fast build rule for target.
+hwmonitor-tui/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor-tui.dir/build.make CMakeFiles/hwmonitor-tui.dir/build
+.PHONY : hwmonitor-tui/fast
 
 #=============================================================================
 # Target rules for targets named screen
@@ -261,7 +280,7 @@ src/api/groq.o: src/api/groq.c.o
 
 # target to build an object file
 src/api/groq.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/api/groq.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/api/groq.c.o
 .PHONY : src/api/groq.c.o
 
 src/api/groq.i: src/api/groq.c.i
@@ -269,7 +288,7 @@ src/api/groq.i: src/api/groq.c.i
 
 # target to preprocess a source file
 src/api/groq.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/api/groq.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/api/groq.c.i
 .PHONY : src/api/groq.c.i
 
 src/api/groq.s: src/api/groq.c.s
@@ -277,7 +296,7 @@ src/api/groq.s: src/api/groq.c.s
 
 # target to generate assembly for a file
 src/api/groq.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/api/groq.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/api/groq.c.s
 .PHONY : src/api/groq.c.s
 
 src/api/http.o: src/api/http.c.o
@@ -285,7 +304,7 @@ src/api/http.o: src/api/http.c.o
 
 # target to build an object file
 src/api/http.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/api/http.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/api/http.c.o
 .PHONY : src/api/http.c.o
 
 src/api/http.i: src/api/http.c.i
@@ -293,7 +312,7 @@ src/api/http.i: src/api/http.c.i
 
 # target to preprocess a source file
 src/api/http.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/api/http.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/api/http.c.i
 .PHONY : src/api/http.c.i
 
 src/api/http.s: src/api/http.c.s
@@ -301,7 +320,7 @@ src/api/http.s: src/api/http.c.s
 
 # target to generate assembly for a file
 src/api/http.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/api/http.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/api/http.c.s
 .PHONY : src/api/http.c.s
 
 src/display.o: src/display.c.o
@@ -309,7 +328,7 @@ src/display.o: src/display.c.o
 
 # target to build an object file
 src/display.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/display.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/display.c.o
 .PHONY : src/display.c.o
 
 src/display.i: src/display.c.i
@@ -317,7 +336,7 @@ src/display.i: src/display.c.i
 
 # target to preprocess a source file
 src/display.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/display.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/display.c.i
 .PHONY : src/display.c.i
 
 src/display.s: src/display.c.s
@@ -325,7 +344,7 @@ src/display.s: src/display.c.s
 
 # target to generate assembly for a file
 src/display.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/display.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/display.c.s
 .PHONY : src/display.c.s
 
 src/hwmonitor.o: src/hwmonitor.c.o
@@ -357,7 +376,7 @@ src/json.o: src/json.c.o
 
 # target to build an object file
 src/json.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/json.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/json.c.o
 .PHONY : src/json.c.o
 
 src/json.i: src/json.c.i
@@ -365,7 +384,7 @@ src/json.i: src/json.c.i
 
 # target to preprocess a source file
 src/json.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/json.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/json.c.i
 .PHONY : src/json.c.i
 
 src/json.s: src/json.c.s
@@ -373,7 +392,7 @@ src/json.s: src/json.c.s
 
 # target to generate assembly for a file
 src/json.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/json.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/json.c.s
 .PHONY : src/json.c.s
 
 src/linux/file.o: src/linux/file.c.o
@@ -381,7 +400,7 @@ src/linux/file.o: src/linux/file.c.o
 
 # target to build an object file
 src/linux/file.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/file.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/file.c.o
 .PHONY : src/linux/file.c.o
 
 src/linux/file.i: src/linux/file.c.i
@@ -389,7 +408,7 @@ src/linux/file.i: src/linux/file.c.i
 
 # target to preprocess a source file
 src/linux/file.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/file.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/file.c.i
 .PHONY : src/linux/file.c.i
 
 src/linux/file.s: src/linux/file.c.s
@@ -397,7 +416,7 @@ src/linux/file.s: src/linux/file.c.s
 
 # target to generate assembly for a file
 src/linux/file.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/file.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/file.c.s
 .PHONY : src/linux/file.c.s
 
 src/linux/hardware/battery.o: src/linux/hardware/battery.c.o
@@ -405,7 +424,7 @@ src/linux/hardware/battery.o: src/linux/hardware/battery.c.o
 
 # target to build an object file
 src/linux/hardware/battery.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/battery.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/battery.c.o
 .PHONY : src/linux/hardware/battery.c.o
 
 src/linux/hardware/battery.i: src/linux/hardware/battery.c.i
@@ -413,7 +432,7 @@ src/linux/hardware/battery.i: src/linux/hardware/battery.c.i
 
 # target to preprocess a source file
 src/linux/hardware/battery.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/battery.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/battery.c.i
 .PHONY : src/linux/hardware/battery.c.i
 
 src/linux/hardware/battery.s: src/linux/hardware/battery.c.s
@@ -421,7 +440,7 @@ src/linux/hardware/battery.s: src/linux/hardware/battery.c.s
 
 # target to generate assembly for a file
 src/linux/hardware/battery.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/battery.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/battery.c.s
 .PHONY : src/linux/hardware/battery.c.s
 
 src/linux/hardware/cpu.o: src/linux/hardware/cpu.c.o
@@ -429,7 +448,7 @@ src/linux/hardware/cpu.o: src/linux/hardware/cpu.c.o
 
 # target to build an object file
 src/linux/hardware/cpu.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/cpu.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/cpu.c.o
 .PHONY : src/linux/hardware/cpu.c.o
 
 src/linux/hardware/cpu.i: src/linux/hardware/cpu.c.i
@@ -437,7 +456,7 @@ src/linux/hardware/cpu.i: src/linux/hardware/cpu.c.i
 
 # target to preprocess a source file
 src/linux/hardware/cpu.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/cpu.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/cpu.c.i
 .PHONY : src/linux/hardware/cpu.c.i
 
 src/linux/hardware/cpu.s: src/linux/hardware/cpu.c.s
@@ -445,7 +464,7 @@ src/linux/hardware/cpu.s: src/linux/hardware/cpu.c.s
 
 # target to generate assembly for a file
 src/linux/hardware/cpu.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/cpu.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/cpu.c.s
 .PHONY : src/linux/hardware/cpu.c.s
 
 src/linux/hardware/gpu.o: src/linux/hardware/gpu.c.o
@@ -453,7 +472,7 @@ src/linux/hardware/gpu.o: src/linux/hardware/gpu.c.o
 
 # target to build an object file
 src/linux/hardware/gpu.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/gpu.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/gpu.c.o
 .PHONY : src/linux/hardware/gpu.c.o
 
 src/linux/hardware/gpu.i: src/linux/hardware/gpu.c.i
@@ -461,7 +480,7 @@ src/linux/hardware/gpu.i: src/linux/hardware/gpu.c.i
 
 # target to preprocess a source file
 src/linux/hardware/gpu.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/gpu.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/gpu.c.i
 .PHONY : src/linux/hardware/gpu.c.i
 
 src/linux/hardware/gpu.s: src/linux/hardware/gpu.c.s
@@ -469,7 +488,7 @@ src/linux/hardware/gpu.s: src/linux/hardware/gpu.c.s
 
 # target to generate assembly for a file
 src/linux/hardware/gpu.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/gpu.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/gpu.c.s
 .PHONY : src/linux/hardware/gpu.c.s
 
 src/linux/hardware/mainboard.o: src/linux/hardware/mainboard.c.o
@@ -477,7 +496,7 @@ src/linux/hardware/mainboard.o: src/linux/hardware/mainboard.c.o
 
 # target to build an object file
 src/linux/hardware/mainboard.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/mainboard.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/mainboard.c.o
 .PHONY : src/linux/hardware/mainboard.c.o
 
 src/linux/hardware/mainboard.i: src/linux/hardware/mainboard.c.i
@@ -485,7 +504,7 @@ src/linux/hardware/mainboard.i: src/linux/hardware/mainboard.c.i
 
 # target to preprocess a source file
 src/linux/hardware/mainboard.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/mainboard.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/mainboard.c.i
 .PHONY : src/linux/hardware/mainboard.c.i
 
 src/linux/hardware/mainboard.s: src/linux/hardware/mainboard.c.s
@@ -493,7 +512,7 @@ src/linux/hardware/mainboard.s: src/linux/hardware/mainboard.c.s
 
 # target to generate assembly for a file
 src/linux/hardware/mainboard.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/mainboard.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/mainboard.c.s
 .PHONY : src/linux/hardware/mainboard.c.s
 
 src/linux/hardware/network.o: src/linux/hardware/network.c.o
@@ -501,7 +520,7 @@ src/linux/hardware/network.o: src/linux/hardware/network.c.o
 
 # target to build an object file
 src/linux/hardware/network.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/network.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/network.c.o
 .PHONY : src/linux/hardware/network.c.o
 
 src/linux/hardware/network.i: src/linux/hardware/network.c.i
@@ -509,7 +528,7 @@ src/linux/hardware/network.i: src/linux/hardware/network.c.i
 
 # target to preprocess a source file
 src/linux/hardware/network.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/network.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/network.c.i
 .PHONY : src/linux/hardware/network.c.i
 
 src/linux/hardware/network.s: src/linux/hardware/network.c.s
@@ -517,7 +536,7 @@ src/linux/hardware/network.s: src/linux/hardware/network.c.s
 
 # target to generate assembly for a file
 src/linux/hardware/network.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/network.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/network.c.s
 .PHONY : src/linux/hardware/network.c.s
 
 src/linux/hardware/os.o: src/linux/hardware/os.c.o
@@ -525,7 +544,7 @@ src/linux/hardware/os.o: src/linux/hardware/os.c.o
 
 # target to build an object file
 src/linux/hardware/os.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/os.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/os.c.o
 .PHONY : src/linux/hardware/os.c.o
 
 src/linux/hardware/os.i: src/linux/hardware/os.c.i
@@ -533,7 +552,7 @@ src/linux/hardware/os.i: src/linux/hardware/os.c.i
 
 # target to preprocess a source file
 src/linux/hardware/os.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/os.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/os.c.i
 .PHONY : src/linux/hardware/os.c.i
 
 src/linux/hardware/os.s: src/linux/hardware/os.c.s
@@ -541,7 +560,7 @@ src/linux/hardware/os.s: src/linux/hardware/os.c.s
 
 # target to generate assembly for a file
 src/linux/hardware/os.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/os.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/os.c.s
 .PHONY : src/linux/hardware/os.c.s
 
 src/linux/hardware/ram.o: src/linux/hardware/ram.c.o
@@ -549,7 +568,7 @@ src/linux/hardware/ram.o: src/linux/hardware/ram.c.o
 
 # target to build an object file
 src/linux/hardware/ram.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/ram.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/ram.c.o
 .PHONY : src/linux/hardware/ram.c.o
 
 src/linux/hardware/ram.i: src/linux/hardware/ram.c.i
@@ -557,7 +576,7 @@ src/linux/hardware/ram.i: src/linux/hardware/ram.c.i
 
 # target to preprocess a source file
 src/linux/hardware/ram.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/ram.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/ram.c.i
 .PHONY : src/linux/hardware/ram.c.i
 
 src/linux/hardware/ram.s: src/linux/hardware/ram.c.s
@@ -565,7 +584,7 @@ src/linux/hardware/ram.s: src/linux/hardware/ram.c.s
 
 # target to generate assembly for a file
 src/linux/hardware/ram.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/ram.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/ram.c.s
 .PHONY : src/linux/hardware/ram.c.s
 
 src/linux/hardware/storage.o: src/linux/hardware/storage.c.o
@@ -573,7 +592,7 @@ src/linux/hardware/storage.o: src/linux/hardware/storage.c.o
 
 # target to build an object file
 src/linux/hardware/storage.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/storage.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/storage.c.o
 .PHONY : src/linux/hardware/storage.c.o
 
 src/linux/hardware/storage.i: src/linux/hardware/storage.c.i
@@ -581,7 +600,7 @@ src/linux/hardware/storage.i: src/linux/hardware/storage.c.i
 
 # target to preprocess a source file
 src/linux/hardware/storage.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/storage.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/storage.c.i
 .PHONY : src/linux/hardware/storage.c.i
 
 src/linux/hardware/storage.s: src/linux/hardware/storage.c.s
@@ -589,7 +608,7 @@ src/linux/hardware/storage.s: src/linux/hardware/storage.c.s
 
 # target to generate assembly for a file
 src/linux/hardware/storage.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/hardware/storage.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/hardware/storage.c.s
 .PHONY : src/linux/hardware/storage.c.s
 
 src/linux/io.o: src/linux/io.c.o
@@ -597,7 +616,7 @@ src/linux/io.o: src/linux/io.c.o
 
 # target to build an object file
 src/linux/io.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/io.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/io.c.o
 .PHONY : src/linux/io.c.o
 
 src/linux/io.i: src/linux/io.c.i
@@ -605,7 +624,7 @@ src/linux/io.i: src/linux/io.c.i
 
 # target to preprocess a source file
 src/linux/io.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/io.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/io.c.i
 .PHONY : src/linux/io.c.i
 
 src/linux/io.s: src/linux/io.c.s
@@ -613,7 +632,7 @@ src/linux/io.s: src/linux/io.c.s
 
 # target to generate assembly for a file
 src/linux/io.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/linux/io.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/linux/io.c.s
 .PHONY : src/linux/io.c.s
 
 src/serial.o: src/serial.c.o
@@ -621,7 +640,7 @@ src/serial.o: src/serial.c.o
 
 # target to build an object file
 src/serial.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/serial.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/serial.c.o
 .PHONY : src/serial.c.o
 
 src/serial.i: src/serial.c.i
@@ -629,7 +648,7 @@ src/serial.i: src/serial.c.i
 
 # target to preprocess a source file
 src/serial.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/serial.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/serial.c.i
 .PHONY : src/serial.c.i
 
 src/serial.s: src/serial.c.s
@@ -637,7 +656,7 @@ src/serial.s: src/serial.c.s
 
 # target to generate assembly for a file
 src/serial.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/serial.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/serial.c.s
 .PHONY : src/serial.c.s
 
 src/theme.o: src/theme.c.o
@@ -645,7 +664,7 @@ src/theme.o: src/theme.c.o
 
 # target to build an object file
 src/theme.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/theme.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/theme.c.o
 .PHONY : src/theme.c.o
 
 src/theme.i: src/theme.c.i
@@ -653,7 +672,7 @@ src/theme.i: src/theme.c.i
 
 # target to preprocess a source file
 src/theme.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/theme.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/theme.c.i
 .PHONY : src/theme.c.i
 
 src/theme.s: src/theme.c.s
@@ -661,39 +680,63 @@ src/theme.s: src/theme.c.s
 
 # target to generate assembly for a file
 src/theme.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/theme.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/theme.c.s
 .PHONY : src/theme.c.s
 
-src/tui/tui_main.o: src/tui/tui_main.cpp.o
-.PHONY : src/tui/tui_main.o
+src/tui/dashboard.o: src/tui/dashboard.cpp.o
+.PHONY : src/tui/dashboard.o
 
 # target to build an object file
-src/tui/tui_main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/tui/tui_main.cpp.o
-.PHONY : src/tui/tui_main.cpp.o
+src/tui/dashboard.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor-tui.dir/build.make CMakeFiles/hwmonitor-tui.dir/src/tui/dashboard.cpp.o
+.PHONY : src/tui/dashboard.cpp.o
 
-src/tui/tui_main.i: src/tui/tui_main.cpp.i
-.PHONY : src/tui/tui_main.i
+src/tui/dashboard.i: src/tui/dashboard.cpp.i
+.PHONY : src/tui/dashboard.i
 
 # target to preprocess a source file
-src/tui/tui_main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/tui/tui_main.cpp.i
-.PHONY : src/tui/tui_main.cpp.i
+src/tui/dashboard.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor-tui.dir/build.make CMakeFiles/hwmonitor-tui.dir/src/tui/dashboard.cpp.i
+.PHONY : src/tui/dashboard.cpp.i
 
-src/tui/tui_main.s: src/tui/tui_main.cpp.s
-.PHONY : src/tui/tui_main.s
+src/tui/dashboard.s: src/tui/dashboard.cpp.s
+.PHONY : src/tui/dashboard.s
 
 # target to generate assembly for a file
-src/tui/tui_main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/tui/tui_main.cpp.s
-.PHONY : src/tui/tui_main.cpp.s
+src/tui/dashboard.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor-tui.dir/build.make CMakeFiles/hwmonitor-tui.dir/src/tui/dashboard.cpp.s
+.PHONY : src/tui/dashboard.cpp.s
+
+src/tui/hwmonitor_tui.o: src/tui/hwmonitor_tui.cpp.o
+.PHONY : src/tui/hwmonitor_tui.o
+
+# target to build an object file
+src/tui/hwmonitor_tui.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor-tui.dir/build.make CMakeFiles/hwmonitor-tui.dir/src/tui/hwmonitor_tui.cpp.o
+.PHONY : src/tui/hwmonitor_tui.cpp.o
+
+src/tui/hwmonitor_tui.i: src/tui/hwmonitor_tui.cpp.i
+.PHONY : src/tui/hwmonitor_tui.i
+
+# target to preprocess a source file
+src/tui/hwmonitor_tui.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor-tui.dir/build.make CMakeFiles/hwmonitor-tui.dir/src/tui/hwmonitor_tui.cpp.i
+.PHONY : src/tui/hwmonitor_tui.cpp.i
+
+src/tui/hwmonitor_tui.s: src/tui/hwmonitor_tui.cpp.s
+.PHONY : src/tui/hwmonitor_tui.s
+
+# target to generate assembly for a file
+src/tui/hwmonitor_tui.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor-tui.dir/build.make CMakeFiles/hwmonitor-tui.dir/src/tui/hwmonitor_tui.cpp.s
+.PHONY : src/tui/hwmonitor_tui.cpp.s
 
 src/util.o: src/util.c.o
 .PHONY : src/util.o
 
 # target to build an object file
 src/util.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/util.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/util.c.o
 .PHONY : src/util.c.o
 
 src/util.i: src/util.c.i
@@ -701,7 +744,7 @@ src/util.i: src/util.c.i
 
 # target to preprocess a source file
 src/util.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/util.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/util.c.i
 .PHONY : src/util.c.i
 
 src/util.s: src/util.c.s
@@ -709,7 +752,7 @@ src/util.s: src/util.c.s
 
 # target to generate assembly for a file
 src/util.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/src/util.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/src/util.c.s
 .PHONY : src/util.c.s
 
 vendor/cJSON/cJSON.o: vendor/cJSON/cJSON.c.o
@@ -717,7 +760,7 @@ vendor/cJSON/cJSON.o: vendor/cJSON/cJSON.c.o
 
 # target to build an object file
 vendor/cJSON/cJSON.c.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/vendor/cJSON/cJSON.c.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/vendor/cJSON/cJSON.c.o
 .PHONY : vendor/cJSON/cJSON.c.o
 
 vendor/cJSON/cJSON.i: vendor/cJSON/cJSON.c.i
@@ -725,7 +768,7 @@ vendor/cJSON/cJSON.i: vendor/cJSON/cJSON.c.i
 
 # target to preprocess a source file
 vendor/cJSON/cJSON.c.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/vendor/cJSON/cJSON.c.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/vendor/cJSON/cJSON.c.i
 .PHONY : vendor/cJSON/cJSON.c.i
 
 vendor/cJSON/cJSON.s: vendor/cJSON/cJSON.c.s
@@ -733,7 +776,7 @@ vendor/cJSON/cJSON.s: vendor/cJSON/cJSON.c.s
 
 # target to generate assembly for a file
 vendor/cJSON/cJSON.c.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor.dir/build.make CMakeFiles/hwmonitor.dir/vendor/cJSON/cJSON.c.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/hwmonitor_core.dir/build.make CMakeFiles/hwmonitor_core.dir/vendor/cJSON/cJSON.c.s
 .PHONY : vendor/cJSON/cJSON.c.s
 
 # Help Target
@@ -742,7 +785,6 @@ help:
 	@echo "... all (the default if no target is provided)"
 	@echo "... clean"
 	@echo "... depend"
-	@echo "... codegen"
 	@echo "... edit_cache"
 	@echo "... install"
 	@echo "... install/local"
@@ -754,6 +796,8 @@ help:
 	@echo "... component"
 	@echo "... dom"
 	@echo "... hwmonitor"
+	@echo "... hwmonitor-tui"
+	@echo "... hwmonitor_core"
 	@echo "... screen"
 	@echo "... src/api/groq.o"
 	@echo "... src/api/groq.i"
@@ -806,9 +850,12 @@ help:
 	@echo "... src/theme.o"
 	@echo "... src/theme.i"
 	@echo "... src/theme.s"
-	@echo "... src/tui/tui_main.o"
-	@echo "... src/tui/tui_main.i"
-	@echo "... src/tui/tui_main.s"
+	@echo "... src/tui/dashboard.o"
+	@echo "... src/tui/dashboard.i"
+	@echo "... src/tui/dashboard.s"
+	@echo "... src/tui/hwmonitor_tui.o"
+	@echo "... src/tui/hwmonitor_tui.i"
+	@echo "... src/tui/hwmonitor_tui.s"
 	@echo "... src/util.o"
 	@echo "... src/util.i"
 	@echo "... src/util.s"
