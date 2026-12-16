@@ -2,6 +2,10 @@
 
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct {
     char *vendor_id;
     char *model_name;
@@ -34,3 +38,7 @@ typedef struct {
 CPU *cpu_get_info(void);
 
 void free_cpu(CPU *cpu);
+
+#ifdef __cplusplus
+}
+#endif
