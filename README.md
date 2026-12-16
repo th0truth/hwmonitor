@@ -20,6 +20,7 @@ Lightweight hardware discovery tool for GNU/Linux systems written in C.
 - **Direct Kernel Querying**: Direct parsing of `sysfs` and `procfs` for minimal overhead and low latency.
 - **Hardware**: CPU, RAM, Multi-GPU configurations, Storage (NVMe, SSD, HDD), Mainboard (DMI/SMBIOS), Network interfaces, Battery, and OS info.
 - **Output Modes**: Formatted terminal output with ANSI color styling or structured JSON.
+- **TUI Dashboard**: Fullscreen terminal dashboard (`hwmonitor-tui`).
 - **Live Watch Mode**: Real-time periodic monitoring (`--watch`).
 - **AI Diagnostics**: Natural language telemetry analysis powered by Groq API (`--ai`).
 
@@ -27,21 +28,23 @@ Lightweight hardware discovery tool for GNU/Linux systems written in C.
 
 ### Dependencies
 
-- C compatible compiler (`gcc` or `clang`)
-- `make`
+- C compiler (`gcc` or `clang`)
+- C++20 compiler (`g++` or `clang++`)
+- `cmake` >= 3.25
+- `make` or `ninja`
 - `libcurl`
 
 Install dependencies:
 
 ```bash
 # Debian / Ubuntu
-sudo apt install build-essential libcurl4-openssl-dev
+sudo apt install build-essential cmake libcurl4-openssl-dev git
 
 # Arch Linux
-sudo pacman -S base-devel curl
+sudo pacman -S base-devel cmake curl git
 
 # Fedora / RHEL
-sudo dnf install gcc make libcurl-devel
+sudo dnf install gcc g++ make libcurl-devel
 ```
 
 ### Build and Install
@@ -50,8 +53,9 @@ sudo dnf install gcc make libcurl-devel
 git clone --recursive https://github.com/th0truth/hwmonitor.git
 cd hwmonitor
 
-make
-sudo make install
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j
+sudo cmake --install build
 ```
 
 ### Test Suite
@@ -93,6 +97,10 @@ hwmonitor --cpu --ram
 
 # Continuous real-time monitoring
 hwmonitor --cpu --ram --watch
+```
+
+```bash
+hwmonitor-tui
 ```
 
 ### JSON Export

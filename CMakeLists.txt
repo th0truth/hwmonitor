@@ -16,6 +16,8 @@ find_package(CURL REQUIRED)
 if(ENABLE_TUI)
     include(FetchContent)
 
+    set(FTXUI_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+
     FetchContent_Declare(
         ftxui
         GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI
@@ -81,5 +83,19 @@ if(ENABLE_TUI)
         ftxui::screen
         ftxui::dom
         ftxui::component
+    )
+endif()
+
+# install globally
+
+include(GNUInstallDirs)
+
+install(TARGETS hwmonitor
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
+
+if(ENABLE_TUI AND TARGET hwmonitor-tui)
+    install(TARGETS hwmonitor-tui
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
     )
 endif()
