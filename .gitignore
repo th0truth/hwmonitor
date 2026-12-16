@@ -54,9 +54,33 @@ dkms.conf
 # debug information files
 *.dwo
 
+# CMake
+
+CMakeCache.txt
+CMakeFiles/
+CMakeDirectoryInformation.cmake
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+compile_commands.json
+*.cmake
+!CPackConfig.cmake
+!CPackSourceConfig.cmake
+
+# CPack outputs
+CPackConfig.cmake
+CPackSourceConfig.cmake
+_CPack_Packages/
+
 # etc.
 
 compile_commands.json
 .vscode
-/build
+.idea/
+*.swp
+*.swo
+*~
 
+/build
+/_deps
+out/
