@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cJSON.h>
-
 #define MAX_GPUS 16
 
 #define PCI_VENDOR_NVIDIA "0x10de"
@@ -29,4 +27,3 @@ typedef struct {
 GPU **gpu_get_all(int *count);
 void free_gpu(GPU *gpu);
 void free_gpus(GPU **gpus, int count);
-cJSON *gpu_to_json_obj(const GPU *gpu);

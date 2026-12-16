@@ -1,8 +1,6 @@
 #pragma once
 
 #include <stdint.h>
-#include <stdbool.h>
-#include <cJSON.h>
 
 typedef struct {
     char *vendor_id;
@@ -32,8 +30,6 @@ typedef struct {
     uint64_t steal;
 } CPUTimes;
 
-cJSON *cpu_to_json_obj(const CPU *cpu);
 
 CPU *cpu_get_info(void);
-
 void free_cpu(CPU *cpu);

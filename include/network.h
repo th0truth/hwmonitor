@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cJSON.h>
-
 #define MAX_NETWORKS 32
 
 typedef struct {
@@ -12,7 +10,6 @@ typedef struct {
     char *pci_subsys_id;
 } Network;
 
-cJSON *network_to_json_obj(const Network *net);
 Network *network_get_info(const char *interface);
 Network **network_get_all(int *count);
 void free_network(Network *net);

@@ -107,20 +107,3 @@ free_gpu(GPU *gpu)
 
 DEFINE_FREE_ARRAY(free_gpus, GPU, free_gpu)
 
-cJSON *
-gpu_to_json_obj(const GPU *gpu)
-{
-    cJSON *obj = cJSON_CreateObject();
-    if (gpu == NULL) {
-        return obj;
-    }
-
-    cJSON_AddStringToObject(obj, "vendor", STR_OR_UNK(gpu->vendor));
-    cJSON_AddStringToObject(obj, "model", STR_OR_UNK(gpu->model));
-    cJSON_AddStringToObject(obj, "driver", STR_OR_UNK(gpu->driver));
-    cJSON_AddStringToObject(obj, "pci_id", STR_OR_UNK(gpu->pci_id));
-    cJSON_AddStringToObject(obj, "kernel_version", STR_OR_UNK(gpu->kernel_version));
-    cJSON_AddStringToObject(obj, "uuid", STR_OR_UNK(gpu->uuid));
-
-    return obj;
-}

@@ -40,22 +40,3 @@ free_mainboard(MAINBOARD *mainboard)
     free(mainboard->serial);
     free(mainboard);
 }
-
-cJSON *
-mainboard_to_json_obj(const MAINBOARD *mainboard)
-{
-    cJSON *obj = cJSON_CreateObject();
-    if (mainboard == NULL) {
-        return obj;
-    }
-
-    cJSON_AddStringToObject(obj, "sys_vendor", STR_OR_UNK(mainboard->sys_vendor));
-    cJSON_AddStringToObject(obj, "product_name", STR_OR_UNK(mainboard->product_name));
-    cJSON_AddStringToObject(obj, "product_family", STR_OR_UNK(mainboard->product_family));
-    cJSON_AddStringToObject(obj, "product_sku", STR_OR_UNK(mainboard->product_sku));
-    cJSON_AddStringToObject(obj, "board_vendor", STR_OR_UNK(mainboard->board_vendor));
-    cJSON_AddStringToObject(obj, "board_name", STR_OR_UNK(mainboard->board_name));
-    cJSON_AddStringToObject(obj, "serial", STR_OR_UNK(mainboard->serial));
-
-    return obj;
-}

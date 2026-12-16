@@ -1,6 +1,5 @@
 #pragma once
 
-#include <sys/types.h>
 #include <termios.h>
 
 #define BAUD_RATE B115200

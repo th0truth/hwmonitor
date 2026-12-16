@@ -53,20 +53,3 @@ free_network(Network *net)
 }
 
 DEFINE_FREE_ARRAY(free_networks, Network, free_network)
-
-cJSON *
-network_to_json_obj(const Network *net)
-{
-    cJSON *obj = cJSON_CreateObject();
-    if (net == NULL) {
-        return obj;
-    }
-
-    cJSON_AddStringToObject(obj, "interface", STR_OR_UNK(net->interface));
-    cJSON_AddStringToObject(obj, "driver", STR_OR_UNK(net->driver));
-    cJSON_AddStringToObject(obj, "pci_id", STR_OR_UNK(net->pci_id));
-    cJSON_AddStringToObject(obj, "pci_slot_name", STR_OR_UNK(net->pci_slot_name));
-    cJSON_AddStringToObject(obj, "pci_subsys_id", STR_OR_UNK(net->pci_subsys_id));
-
-    return obj;
-}

@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cJSON.h>
-
 typedef struct {
     char *sys_vendor;
     char *product_name;
@@ -14,4 +12,3 @@ typedef struct {
 
 MAINBOARD *mainboard_get_info(void);
 void free_mainboard(MAINBOARD *mainboard);
-cJSON *mainboard_to_json_obj(const MAINBOARD *mainboard);

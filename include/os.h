@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cJSON.h>
-
 typedef struct {
     char *name;
     char *version_id;
@@ -14,4 +12,3 @@ typedef struct {
 
 OS *os_get_info(void);
 void free_os(OS *os);
-cJSON *os_to_json_obj(const OS *os);

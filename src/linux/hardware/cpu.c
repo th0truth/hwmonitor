@@ -190,32 +190,3 @@ free_cpu(CPU *cpu)
 free(cpu->flags);
     free(cpu);
 }
-
-cJSON *
-cpu_to_json_obj(const CPU *cpu)
-{
-    cJSON *obj = cJSON_CreateObject();
-    if (cpu == NULL) {
-        return obj;
-    }
-
-    cJSON_AddStringToObject(obj, "vendor", STR_OR_UNK(cpu->vendor_id));
-    cJSON_AddStringToObject(obj, "model_name", STR_OR_UNK(cpu->model_name));
-    cJSON_AddStringToObject(obj, "flags", STR_OR_UNK(cpu->flags));
-    cJSON_AddStringToObject(obj, "arch", STR_OR_UNK(cpu->arch));
-
-    cJSON_AddNumberToObject(obj, "max_freq_mhz", cpu->max_MHz);
-    cJSON_AddNumberToObject(obj, "min_freq_mhz", cpu->min_MHz);
-
-    cJSON_AddNumberToObject(obj, "cpu_usage", cpu->curr_usage);
-    
-    cJSON_AddNumberToObject(obj, "cpu_family", cpu->cpu_family);
-    cJSON_AddNumberToObject(obj, "model", cpu->model);
-    cJSON_AddNumberToObject(obj, "stepping", cpu->stepping);
-
-    cJSON_AddNumberToObject(obj, "total_cores", cpu->total_cores);
-    cJSON_AddNumberToObject(obj, "total_threads", cpu->total_threads);
-    cJSON_AddNumberToObject(obj, "online_cores", cpu->online_cores);
-
-    return obj;
-}

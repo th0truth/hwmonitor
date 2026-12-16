@@ -90,22 +90,3 @@ free_storage(STORAGE *storage)
 }
 
 DEFINE_FREE_ARRAY(free_storages, STORAGE, free_storage)
-
-cJSON *
-storage_to_json_obj(const STORAGE *storage)
-{
-    cJSON *obj = cJSON_CreateObject();
-    if (storage == NULL) {
-        return obj;
-    }
-
-    cJSON_AddStringToObject(obj, "device", STR_OR_UNK(storage->device));
-    cJSON_AddNumberToObject(obj, "size_bytes", storage->size_bytes);
-    cJSON_AddBoolToObject(obj, "removable", storage->removable);
-    cJSON_AddStringToObject(obj, "model", STR_OR_UNK(storage->model));
-    cJSON_AddStringToObject(obj, "serial", STR_OR_UNK(storage->serial));
-    cJSON_AddStringToObject(obj, "pci_slot_name", STR_OR_UNK(storage->pci_slot_name));
-    cJSON_AddStringToObject(obj, "uuid", STR_OR_UNK(storage->uuid));
-
-    return obj;
-}

@@ -5,6 +5,7 @@
 #include "display.h"
 #include "theme.h"
 #include "util.h"
+#include "json.h"
 #include "serial.h"
 
 #include "api/groq.h"

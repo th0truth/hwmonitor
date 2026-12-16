@@ -1,7 +1,6 @@
 #pragma once
 
 #include <inttypes.h>
-#include <cJSON.h>
 
 typedef struct {
     uint16_t capacity;
@@ -22,4 +21,3 @@ typedef struct {
 
 BATTERY *battery_get_info(void);
 void free_battery(BATTERY *battery);
-cJSON *battery_to_json_obj(const BATTERY *battery);
