@@ -3,8 +3,7 @@
 #include "io.h"
 #include "network.h"
 
-Network *
-network_get_info(const char *interface)
+Network *network_get_info(const char *interface)
 {
     if (interface == NULL) {
         return NULL;
@@ -32,8 +31,7 @@ network_get_info(const char *interface)
     return net;
 }
 
-Network **
-network_get_all(int *count)
+Network **network_get_all(int *count)
 {
     return (Network **)sysfs_enumerate("/sys/class/net", (sysfs_parse_fn)network_get_info, MAX_NETWORKS, count);
 }

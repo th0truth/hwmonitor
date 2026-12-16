@@ -3,8 +3,7 @@
 #include "io.h"
 #include "ram.h"
 
-RAM *
-ram_get_info(void)
+RAM *ram_get_info(void)
 {
     RAM *ram = calloc(1, sizeof(*ram));
     if (ram == NULL) {
@@ -17,7 +16,6 @@ ram_get_info(void)
         return NULL;
     }
 
-    /* Use the helper to populate the RAM fields in kB */
     ram->total      = str_parse_value(info, "MemTotal", "kB");
     ram->free       = str_parse_value(info, "MemFree", "kB");
     ram->available  = str_parse_value(info, "MemAvailable", "kB");
@@ -34,8 +32,7 @@ ram_get_info(void)
     return ram;
 }
 
-void
-free_ram(RAM *ram)
+void free_ram(RAM *ram)
 {
     if (ram != NULL) {
         free(ram);

@@ -7,10 +7,8 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
-#define GROQ_API_URL "https://api.groq.com/openai/v1/chat/completions"
-
-static void
-print_wrapped(const char *text, int max_width)
+static
+void print_wrapped(const char *text, int max_width)
 {
     const char *color = "\033[1;37m";
     const char *reset = "\033[0m";
@@ -57,8 +55,8 @@ print_wrapped(const char *text, int max_width)
     }
 }
 
-static char *
-build_groq_payload(const char *hardware_json, const char *user_prompt)
+static
+char *build_groq_payload(const char *hardware_json, const char *user_prompt)
 {
     cJSON *root = cJSON_CreateObject();
     if (root == NULL) {
@@ -81,7 +79,6 @@ build_groq_payload(const char *hardware_json, const char *user_prompt)
 
     cJSON_AddItemToObject(root, "messages", messages);
 
-    /* System Role: Context for the AI */
     cJSON *sys_msg = cJSON_CreateObject();
     cJSON_AddStringToObject(sys_msg, "role", "system");
     cJSON_AddStringToObject(sys_msg, "content",
@@ -94,7 +91,6 @@ build_groq_payload(const char *hardware_json, const char *user_prompt)
         "4) Do not repeat the raw hardware stats back to the user unless absolutely necessary.");
     cJSON_AddItemToArray(messages, sys_msg);
 
-    /* User Role: The data and the question */
     size_t combined_len = strlen(hardware_json) + strlen(user_prompt) + 128;
     char *combined_content = malloc(combined_len);
     if (combined_content == NULL) {
@@ -145,7 +141,6 @@ groq_analyze_hardware(const char *hardware_json, const char *user_prompt)
         return false;
     }
 
-    /* Set up HTTP headers */
     struct curl_slist *headers = NULL;
     char auth_header[256];
     snprintf(auth_header, sizeof(auth_header), "Authorization: Bearer %s", api_key);
@@ -180,7 +175,6 @@ groq_analyze_hardware(const char *hardware_json, const char *user_prompt)
                     success = true;
                 }
             } else {
-                /* Handle API errors gracefully */
                 cJSON *err = cJSON_GetObjectItem(res_json, "error");
                 if (err != NULL) {
                     cJSON *err_msg = cJSON_GetObjectItem(err, "message");

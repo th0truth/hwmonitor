@@ -3,11 +3,9 @@
 #include "io.h"
 #include "battery.h"
 
-/* Standard Linux sysfs unit conversion factor (micro to standard) */
 #define SYSFS_UNIT_CONVERSION 1000000.0
 
-BATTERY *
-battery_get_info(void)
+BATTERY *battery_get_info(void)
 {
     char *uevent = NULL;
     bool found = false;
@@ -54,8 +52,7 @@ battery_get_info(void)
     return battery;
 }
 
-void
-free_battery(BATTERY *battery)
+void free_battery(BATTERY *battery)
 {
     if (battery == NULL) {
         return;

@@ -11,4 +11,5 @@ typedef struct {
 } OS;
 
 OS *os_get_info(void);
+
 void free_os(OS *os);

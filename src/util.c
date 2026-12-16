@@ -7,8 +7,8 @@
 
 #define SHORT_OPTS "aA:bcghjmno:rsSOw"
 
-/* Command-line options defined for getopt_long */
-static struct option long_options[] = {
+static
+struct option long_options[] = {
     {"ai",          required_argument,  NULL, 'A'},
     {"all",         no_argument,        NULL, 'a'},
     {"battery",     no_argument,        NULL, 'b'},
@@ -27,8 +27,7 @@ static struct option long_options[] = {
     {NULL,          0,                  NULL,  0}
 };
 
-void
-fetch_hardware(const Config *config, SystemHardware *hw)
+void fetch_hardware(const Config *config, SystemHardware *hw)
 {
     if (config->show_battery) {
         hw->battery = battery_get_info();
@@ -63,8 +62,7 @@ fetch_hardware(const Config *config, SystemHardware *hw)
     }
 }
 
-void
-format_size(char *target_format, uint64_t bytes, char *buffer, size_t buf_size)
+void format_size(char *target_format, uint64_t bytes, char *buffer, size_t buf_size)
 {
     const char *suffixes[] = {"EiB", "PiB", "TiB", "GiB", "MiB", "KiB", "B"};
     uint64_t multiplier = 1ULL << 60;
@@ -87,8 +85,7 @@ format_size(char *target_format, uint64_t bytes, char *buffer, size_t buf_size)
     snprintf(buffer, buf_size, "%.2f %s", final_value, suffixes[target_idx]);
 }
 
-void
-free_hardware(SystemHardware *hw)
+void free_hardware(SystemHardware *hw)
 {
     if (hw->battery != NULL) {
         free_battery(hw->battery);
@@ -123,8 +120,7 @@ free_hardware(SystemHardware *hw)
     }
 }
 
-void
-output_plaintext(const SystemHardware *hw)
+void output_plaintext(const SystemHardware *hw)
 {
     if (hw->battery != NULL) {
         display_battery(hw->battery);
@@ -159,8 +155,7 @@ output_plaintext(const SystemHardware *hw)
     }
 }
 
-void
-parse_arguments(int argc, char **argv, Config *config)
+void parse_arguments(int argc, char **argv, Config *config)
 {
     int opt;
     int opt_idx = 0;
@@ -236,7 +231,6 @@ parse_arguments(int argc, char **argv, Config *config)
         }
     }
 
-    /* show all if no filters set */
     if (
         !config->show_battery && !config->show_cpu && !config->show_gpu &&
         !config->show_mainboard && !config->show_network && !config->show_os &&
@@ -253,8 +247,7 @@ parse_arguments(int argc, char **argv, Config *config)
     }
 }
 
-void
-print_usage(const char *prog_name)
+void print_usage(const char *prog_name)
 {
     printf("Usage: %s [options]\n", prog_name);
     printf("Options:\n");

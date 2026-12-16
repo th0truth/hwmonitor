@@ -14,5 +14,6 @@ typedef struct {
 } STORAGE;
 
 STORAGE **storage_get_all(int *count);
+
 void free_storage(STORAGE *storage);
 void free_storages(STORAGE **storages, int count);

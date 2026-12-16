@@ -32,4 +32,5 @@ typedef struct {
 
 
 CPU *cpu_get_info(void);
+
 void free_cpu(CPU *cpu);

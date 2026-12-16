@@ -1,7 +1,6 @@
 #include "json.h"
 
-cJSON *
-hardware_to_json(const SystemHardware *hw)
+cJSON *hardware_to_json(const SystemHardware *hw)
 {
     cJSON *json_obj = cJSON_CreateObject();
     
@@ -56,8 +55,7 @@ hardware_to_json(const SystemHardware *hw)
     return json_obj;
 }
 
-void
-output_json(const Config *config, const SystemHardware *hw)
+void output_json(const Config *config, const SystemHardware *hw)
 {
     cJSON *json_obj = hardware_to_json(hw); 
     if (json_obj == NULL) {
@@ -80,8 +78,7 @@ output_json(const Config *config, const SystemHardware *hw)
     cJSON_Delete(json_obj);
 }
 
-cJSON *
-battery_to_json_obj(const BATTERY *battery)
+cJSON *battery_to_json_obj(const BATTERY *battery)
 {
     cJSON *obj = cJSON_CreateObject();
     if (battery == NULL) {
@@ -107,8 +104,7 @@ battery_to_json_obj(const BATTERY *battery)
     return obj;
 }
 
-cJSON *
-cpu_to_json_obj(const CPU *cpu)
+cJSON *cpu_to_json_obj(const CPU *cpu)
 {
     cJSON *obj = cJSON_CreateObject();
     if (cpu == NULL) {
@@ -136,8 +132,7 @@ cpu_to_json_obj(const CPU *cpu)
     return obj;
 }
 
-cJSON *
-gpu_to_json_obj(const GPU *gpu)
+cJSON *gpu_to_json_obj(const GPU *gpu)
 {
     cJSON *obj = cJSON_CreateObject();
     if (gpu == NULL) {
@@ -154,8 +149,7 @@ gpu_to_json_obj(const GPU *gpu)
     return obj;
 }
 
-cJSON *
-mainboard_to_json_obj(const MAINBOARD *mainboard)
+cJSON *mainboard_to_json_obj(const MAINBOARD *mainboard)
 {
     cJSON *obj = cJSON_CreateObject();
     if (mainboard == NULL) {
@@ -173,8 +167,7 @@ mainboard_to_json_obj(const MAINBOARD *mainboard)
     return obj;
 }
 
-cJSON *
-network_to_json_obj(const Network *net)
+cJSON *network_to_json_obj(const Network *net)
 {
     cJSON *obj = cJSON_CreateObject();
     if (net == NULL) {
@@ -190,8 +183,7 @@ network_to_json_obj(const Network *net)
     return obj;
 }
 
-cJSON *
-os_to_json_obj(const OS *os)
+cJSON *os_to_json_obj(const OS *os)
 {
     cJSON *obj = cJSON_CreateObject();
     if (os == NULL) {
@@ -209,8 +201,7 @@ os_to_json_obj(const OS *os)
     return obj;
 }
 
-cJSON *
-ram_to_json_obj(const RAM *ram)
+cJSON *ram_to_json_obj(const RAM *ram)
 {
     cJSON *obj = cJSON_CreateObject();
     if (ram == NULL) {
@@ -232,8 +223,7 @@ ram_to_json_obj(const RAM *ram)
     return obj;
 }
 
-cJSON *
-storage_to_json_obj(const STORAGE *storage)
+cJSON *storage_to_json_obj(const STORAGE *storage)
 {
     cJSON *obj = cJSON_CreateObject();
     if (storage == NULL) {

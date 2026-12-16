@@ -17,4 +17,5 @@ typedef struct {
 } RAM;
 
 RAM *ram_get_info(void);
+
 void free_ram(RAM *ram);

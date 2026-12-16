@@ -6,8 +6,8 @@
 #include <time.h>
 #include "cpu.h"
 
-static bool
-cpu_read_times(CPUTimes *out)
+static
+bool cpu_read_times(CPUTimes *out)
 {
     char *stat = file_read_stripped("/proc/stat", NULL, false);
     if (stat == NULL) {
@@ -27,8 +27,8 @@ cpu_read_times(CPUTimes *out)
     return n == 8;
 }
 
-static float
-cpu_usage_percent(const CPUTimes *a, const CPUTimes *b)
+static
+float cpu_usage_percent(const CPUTimes *a, const CPUTimes *b)
 {
     uint64_t idle_a = a->idle + a->iowait;
     uint64_t idle_b = b->idle + b->iowait;
@@ -45,8 +45,8 @@ cpu_usage_percent(const CPUTimes *a, const CPUTimes *b)
     return 100.0f * (float)busy_d / (float)total_d;    
 }
 
-static float
-cpu_get_usage(void)
+static
+float cpu_get_usage(void)
 {
     static CPUTimes prev;
     static bool have_prev = false;
@@ -72,8 +72,8 @@ cpu_get_usage(void)
     return pct;
 }
 
-static int16_t
-cpu_get_total_cores(void)
+static
+int16_t cpu_get_total_cores(void)
 {
     char *online = file_read_stripped("/sys/devices/system/cpu/online", "\n", false);
     if (online == NULL) {
@@ -102,8 +102,8 @@ cpu_get_total_cores(void)
     return count;
 }
 
-static float
-cpu_get_total_freq_mhz(uint16_t core_id, const char *filename)
+static
+float cpu_get_total_freq_mhz(uint16_t core_id, const char *filename)
 {
     char *cpu_freq = sysfs_read_attr_fmt("\n", "/sys/devices/system/cpu/cpu%u/cpufreq/%s", core_id, filename);
     if (cpu_freq == NULL) {
@@ -122,8 +122,8 @@ cpu_get_total_freq_mhz(uint16_t core_id, const char *filename)
 
 
 
-static char *
-cpu_get_arch(const char *flags)
+static
+char *cpu_get_arch(const char *flags)
 {
     if (flags == NULL) {
         return strdup("x86");
@@ -139,8 +139,7 @@ cpu_get_arch(const char *flags)
     return strdup("x86_64"); 
 }
 
-CPU *
-cpu_get_info(void)
+CPU *cpu_get_info(void)
 {
     CPU *cpu = calloc(1, sizeof(CPU));
     if (cpu == NULL) {
@@ -179,8 +178,7 @@ cpu_get_info(void)
     return cpu;
 }
 
-void
-free_cpu(CPU *cpu)
+void free_cpu(CPU *cpu)
 {
     if (cpu == NULL) {
         return;

@@ -3,8 +3,8 @@
 #include "io.h"
 #include "gpu.h"
 
-static void
-gpu_handle_nvidia(GPU *gpu)
+static
+void gpu_handle_nvidia(GPU *gpu)
 {
     /* NVIDIA driver exposes detailed information via procfs */
     char *n_info = sysfs_read_attr_fmt("\t", "/proc/driver/nvidia/gpus/%s/information", gpu->pci_slot_name);
@@ -26,8 +26,8 @@ gpu_handle_nvidia(GPU *gpu)
     }
 }
 
-static GPU *
-gpu_parse_sysfs(const char *card_name)
+static
+GPU *gpu_parse_sysfs(const char *card_name)
 {
     /* Read PCI Vendor ID to verify hardware presence */
     char *vendor = sysfs_read_attr_fmt("\n", "/sys/class/drm/%s/device/vendor", card_name);
@@ -65,8 +65,8 @@ gpu_parse_sysfs(const char *card_name)
     return gpu;
 }
 
-static void *
-gpu_parse_entry(const char *name)
+static
+void *gpu_parse_entry(const char *name)
 {
     if (strncmp(name, "card", 4) == 0 && isdigit((unsigned char)name[4])) {
         return (void *)gpu_parse_sysfs(name);
@@ -75,14 +75,12 @@ gpu_parse_entry(const char *name)
     return NULL;
 }
 
-GPU **
-gpu_get_all(int *count)
+GPU **gpu_get_all(int *count)
 {
     return (GPU **)sysfs_enumerate("/sys/class/drm", gpu_parse_entry, MAX_GPUS, count);
 }
 
-void
-free_gpu(GPU *gpu)
+void free_gpu(GPU *gpu)
 {
     if (gpu == NULL) {
         return;

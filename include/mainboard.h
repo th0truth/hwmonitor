@@ -11,4 +11,5 @@ typedef struct {
 } MAINBOARD;
 
 MAINBOARD *mainboard_get_info(void);
+
 void free_mainboard(MAINBOARD *mainboard);

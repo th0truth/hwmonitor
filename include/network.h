@@ -12,5 +12,6 @@ typedef struct {
 
 Network *network_get_info(const char *interface);
 Network **network_get_all(int *count);
+
 void free_network(Network *net);
 void free_networks(Network **networks, int count);

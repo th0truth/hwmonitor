@@ -2,13 +2,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-static size_t
-http_write_callback(void *contents, size_t size, size_t nmemb, void *userp)
+static
+size_t http_write_callback(void *contents, size_t size, size_t nmemb, void *userp)
 {
     size_t realsize = size * nmemb;
     HttpResponse *mem = (HttpResponse *)userp;
 
-    /* Reallocate buffer to hold existing data + new chunk + null terminator */
     char *ptr = realloc(mem->data, mem->size + realsize + 1);
     if (ptr == NULL) {
         return 0;
@@ -23,8 +22,7 @@ http_write_callback(void *contents, size_t size, size_t nmemb, void *userp)
     return realsize;
 }
 
-bool
-http_post(const char *url, struct curl_slist *headers, const char *payload, HttpResponse *out_response)
+bool http_post(const char *url, struct curl_slist *headers, const char *payload, HttpResponse *out_response)
 {
     if (url == NULL || payload == NULL || out_response == NULL) {
         return false;
@@ -33,7 +31,6 @@ http_post(const char *url, struct curl_slist *headers, const char *payload, Http
     CURL *curl;
     CURLcode res;
 
-    /* Initialize the response structure with a 1-byte null-terminated string */
     out_response->data = malloc(1);
     out_response->size = 0;
 
@@ -77,8 +74,7 @@ http_post(const char *url, struct curl_slist *headers, const char *payload, Http
     return true;
 }
 
-void
-http_free_response(HttpResponse *response)
+void http_free_response(HttpResponse *response)
 {
     if (response != NULL && response->data != NULL) {
         free(response->data);

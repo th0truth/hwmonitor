@@ -10,29 +10,22 @@
 
 #include "api/groq.h"
 
-/* Global flag to control the watch loop */
 static volatile bool keep_running = true;
 
-/* Signal handler to ensure clean exit from watch mode */
-static void
-handle_sigint(int sig)
+static void handle_sigint(int sig)
 {
     (void)sig;
     keep_running = false;
 }
 
-int
-main(int argc, char **argv)
+int main(int argc, char **argv)
 {
     Config config = {0};
 
-    /* Must initialize curl globally before using it */
     curl_global_init(CURL_GLOBAL_DEFAULT);
 
-    /* Parsed from util.c */
     parse_arguments(argc, argv, &config);
 
-    /* Initialize theme colors based on TTY check */
     theme_init(false);
 
     if (config.watch_mode) {

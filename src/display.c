@@ -12,8 +12,7 @@
 #include "storage.h"
 #include "network.h"
 
-void
-display_os(const OS *os)
+void display_os(const OS *os)
 {
     if (os == NULL) {
         return;
@@ -32,8 +31,7 @@ display_os(const OS *os)
     print_footer();
 }
 
-void
-display_cpu(const CPU *cpu)
+void display_cpu(const CPU *cpu)
 {
     if (cpu == NULL) {
         return;
@@ -58,8 +56,7 @@ display_cpu(const CPU *cpu)
     print_footer();
 }
 
-void
-display_networks(Network **networks, int count)
+void display_networks(Network **networks, int count)
 {
     if (networks == NULL || count == 0) {
         return;
@@ -89,8 +86,7 @@ display_networks(Network **networks, int count)
     }
 }
 
-void
-display_ram(const RAM *ram)
+void display_ram(const RAM *ram)
 {
     if (ram == NULL) {
         return;
@@ -163,8 +159,7 @@ display_ram(const RAM *ram)
     print_footer();
 }
 
-void
-display_gpus(GPU **gpus, int count)
+void display_gpus(GPU **gpus, int count)
 {
     if (gpus == NULL || count == 0) {
         return;
@@ -198,8 +193,7 @@ display_gpus(GPU **gpus, int count)
     }
 }
 
-void
-display_battery(const BATTERY *battery)
+void display_battery(const BATTERY *battery)
 {
     if (battery == NULL) {
         return;
@@ -224,8 +218,7 @@ display_battery(const BATTERY *battery)
     print_footer();
 }
 
-void
-display_mainboard(const MAINBOARD *mainboard)
+void display_mainboard(const MAINBOARD *mainboard)
 {
     if (mainboard == NULL) {
         return;
@@ -244,8 +237,7 @@ display_mainboard(const MAINBOARD *mainboard)
     print_footer();
 }
 
-void
-display_storages(STORAGE **storages, int count)
+void display_storages(STORAGE **storages, int count)
 {
     if (storages == NULL || count == 0) {
         return;
@@ -279,8 +271,7 @@ display_storages(STORAGE **storages, int count)
     }
 }
 
-void
-display_clear(void)
+void display_clear(void)
 {
     printf("\033[2J\033[H");
     fflush(stdout);

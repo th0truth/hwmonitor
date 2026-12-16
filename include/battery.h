@@ -20,4 +20,5 @@ typedef struct {
 } BATTERY;
 
 BATTERY *battery_get_info(void);
+
 void free_battery(BATTERY *battery);

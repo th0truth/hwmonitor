@@ -5,8 +5,8 @@
 
 #define MAX_STORAGES 64
 
-static void
-trim_trailing_spaces(char *str)
+static
+void trim_trailing_spaces(char *str)
 {
     if (str == NULL) {
         return;
@@ -19,8 +19,8 @@ trim_trailing_spaces(char *str)
     }
 }
 
-static STORAGE *
-storage_parse_sysfs(const char *block_name)
+static
+STORAGE *storage_parse_sysfs(const char *block_name)
 {
     STORAGE *storage = calloc(1, sizeof(*storage));
     if (storage == NULL) {
@@ -56,8 +56,8 @@ storage_parse_sysfs(const char *block_name)
     return storage;
 }
 
-static void *
-storage_parse_entry(const char *name)
+static
+void * storage_parse_entry(const char *name)
 {
     /* Filter virtual devices */
     if (strncmp(name, "loop", 4) == 0 ||
@@ -69,14 +69,12 @@ storage_parse_entry(const char *name)
     return (void *)storage_parse_sysfs(name);
 }
 
-STORAGE **
-storage_get_all(int *count)
+STORAGE **storage_get_all(int *count)
 {
     return (STORAGE **)sysfs_enumerate("/sys/class/block", storage_parse_entry, MAX_STORAGES, count);
 }
 
-void
-free_storage(STORAGE *storage)
+void free_storage(STORAGE *storage)
 {
     if (storage == NULL) {
         return;

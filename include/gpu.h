@@ -25,5 +25,6 @@ typedef struct {
 } GPU;
 
 GPU **gpu_get_all(int *count);
+
 void free_gpu(GPU *gpu);
 void free_gpus(GPU **gpus, int count);
