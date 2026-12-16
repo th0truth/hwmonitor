@@ -8,8 +8,7 @@
 
 #define FILE_READ_BUFFER 4096
 
-char *
-file_read_stripped(const char *filename, const char *exclude, bool verbose)
+char *file_read_stripped(const char *filename, const char *exclude, bool verbose)
 {
     FILE *fp = fopen(filename, "r");
     if (fp == NULL) {
@@ -55,8 +54,7 @@ file_read_stripped(const char *filename, const char *exclude, bool verbose)
     return buffer;
 }
 
-bool
-file_write_string(const char *filename, const char *data)
+bool file_write_string(const char *filename, const char *data)
 {
     if (filename == NULL || data == NULL) {
         return false;
@@ -78,8 +76,7 @@ file_write_string(const char *filename, const char *data)
     return true;
 }
 
-void **
-sysfs_enumerate(const char *dir_path, sysfs_parse_fn parse_fn, int max_items, int *out_count)
+void **sysfs_enumerate(const char *dir_path, sysfs_parse_fn parse_fn, int max_items, int *out_count)
 {
     if (out_count == NULL) {
         return NULL;
@@ -118,8 +115,7 @@ sysfs_enumerate(const char *dir_path, sysfs_parse_fn parse_fn, int max_items, in
     return list;
 }
 
-char *
-sysfs_read_attr_fmt(const char *exclude, const char *fmt, ...)
+char *sysfs_read_attr_fmt(const char *exclude, const char *fmt, ...)
 {
     char buffer[BUFFER_SIZE];
     va_list args;

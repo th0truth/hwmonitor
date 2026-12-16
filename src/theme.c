@@ -7,7 +7,8 @@
 static bool use_colors = true;
 static const char *RESET_CODE = "\033[0m";
 
-static const Theme DarkTheme = {
+static
+const Theme DarkTheme = {
     .primary  = "\033[1;36m", /* Cyan */
     .label    = "\033[0;37m", /* Light Gray */
     .value    = "\033[1;37m", /* White */
@@ -16,17 +17,14 @@ static const Theme DarkTheme = {
     .danger   = "\033[0;31m", /* Red */
 };
 
-void
-theme_init(bool force_no_color)
+void theme_init(bool force_no_color)
 {
-    /* Crucial Low-Level Check: Is stdout a terminal or a file/pipe? */
     if (force_no_color || !isatty(STDOUT_FILENO)) {
         use_colors = false;
     }
 }
 
-const char *
-theme_get_color(ThemeColor color)
+const char *theme_get_color(ThemeColor color)
 {
     if (!use_colors) {
         return "";
@@ -52,14 +50,12 @@ theme_get_color(ThemeColor color)
     }
 }
 
-char *
-theme_get_reset(void)
+char *theme_get_reset(void)
 {
     return (char *)(use_colors ? RESET_CODE : "");
 }
 
-void
-print_header(const char *text)
+void print_header(const char *text)
 {
     const char *c_prim = theme_get_color(COLOR_PRIMARY);
     const char *c_res  = theme_get_reset();
@@ -67,8 +63,7 @@ print_header(const char *text)
     printf("\n%s╭─ %s %s\n", c_prim, text, c_res);
 }
 
-void
-print_field(const char *label, const char *format, ...)
+void print_field(const char *label, const char *format, ...)
 {
     const char *c_prim = theme_get_color(COLOR_PRIMARY);
     const char *c_lab  = theme_get_color(COLOR_LABEL);
@@ -76,7 +71,6 @@ print_field(const char *label, const char *format, ...)
     const char *c_res  = theme_get_reset();
     va_list args;
 
-    /* The %-15s guarantees all colons align perfectly vertically */
     printf("%s| %s%-15s%s : %s", c_prim, c_lab, label, c_res, c_val);
 
     va_start(args, format);
@@ -86,8 +80,7 @@ print_field(const char *label, const char *format, ...)
     printf("%s\n", c_res);
 }
 
-void
-print_footer(void)
+void print_footer(void)
 {
     const char *c_prim = theme_get_color(COLOR_PRIMARY);
     const char *c_res  = theme_get_reset();

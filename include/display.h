@@ -18,7 +18,3 @@ void display_mainboard(const MAINBOARD *mainboard);
 void display_storages(STORAGE **storages, int count);
 void display_networks(Network **networks, int count);
 void display_clear(void);
-
-#ifdef __cplusplus
-}
-#endif /* __cplusplus */

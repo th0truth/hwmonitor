@@ -3,11 +3,9 @@
 #include "io.h"
 #include "battery.h"
 
-/* Standard Linux sysfs unit conversion factor (micro to standard) */
 #define SYSFS_UNIT_CONVERSION 1000000.0
 
-BATTERY *
-battery_get_info(void)
+BATTERY *battery_get_info(void)
 {
     char *uevent = NULL;
     bool found = false;
@@ -54,8 +52,7 @@ battery_get_info(void)
     return battery;
 }
 
-void
-free_battery(BATTERY *battery)
+void free_battery(BATTERY *battery)
 {
     if (battery == NULL) {
         return;
@@ -70,33 +67,4 @@ free_battery(BATTERY *battery)
     free(battery->manufacturer);
     free(battery->serial);
     free(battery);
-}
-
-cJSON *
-battery_to_json_obj(const BATTERY *battery)
-{
-    cJSON *obj = cJSON_CreateObject();
-    if (battery == NULL) {
-        return obj;
-    }
-
-    /* Numeric Metrics */
-    cJSON_AddNumberToObject(obj, "capacity_percent", battery->capacity);
-    cJSON_AddNumberToObject(obj, "voltage_now", battery->voltage_now);
-    cJSON_AddNumberToObject(obj, "voltage_min_design", battery->voltage_min_design);
-    cJSON_AddNumberToObject(obj, "energy_now", battery->energy_now);
-    cJSON_AddNumberToObject(obj, "energy_full", battery->energy_full);
-    cJSON_AddNumberToObject(obj, "energy_full_design", battery->energy_full_design);
-
-    /* Vendor & State Strings */
-    cJSON_AddStringToObject(obj, "name", STR_OR_UNK(battery->supply_name));
-    cJSON_AddStringToObject(obj, "type", STR_OR_UNK(battery->supply_type));
-    cJSON_AddStringToObject(obj, "status", STR_OR_UNK(battery->status));
-    cJSON_AddStringToObject(obj, "capacity_level", STR_OR_UNK(battery->capacity_level));
-    cJSON_AddStringToObject(obj, "technology", STR_OR_UNK(battery->technology));
-    cJSON_AddStringToObject(obj, "model_name", STR_OR_UNK(battery->model_name));
-    cJSON_AddStringToObject(obj, "manufacturer", STR_OR_UNK(battery->manufacturer));
-    cJSON_AddStringToObject(obj, "serial_number", STR_OR_UNK(battery->serial));
-
-    return obj;
 }

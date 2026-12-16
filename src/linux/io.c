@@ -1,7 +1,6 @@
 #include "io.h"
 
-char *
-str_find_value(const char *source, const char *search, const char *delim)
+char *str_find_value(const char *source, const char *search, const char *delim)
 {
     if (source == NULL || search == NULL || delim == NULL) {
         return NULL;
@@ -54,8 +53,7 @@ str_find_value(const char *source, const char *search, const char *delim)
     return NULL;
 }
 
-double
-str_parse_value(const char *source, const char *search, const char *delim)
+double str_parse_value(const char *source, const char *search, const char *delim)
 {
     char *value = str_find_value(source, search, delim);
     if (value == NULL) {

@@ -46,7 +46,6 @@ void free_hardware(SystemHardware *hw);
 
 void format_size(char *target_format, uint64_t bytes, char *buffer, size_t buf_size);
 
-cJSON *hardware_to_json(const SystemHardware *hw);
 void output_json(const Config *config, const SystemHardware *hw);
 void output_plaintext(const SystemHardware *hw);
 

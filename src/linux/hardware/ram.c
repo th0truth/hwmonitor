@@ -3,8 +3,7 @@
 #include "io.h"
 #include "ram.h"
 
-RAM *
-ram_get_info(void)
+RAM *ram_get_info(void)
 {
     RAM *ram = calloc(1, sizeof(*ram));
     if (ram == NULL) {
@@ -17,7 +16,6 @@ ram_get_info(void)
         return NULL;
     }
 
-    /* Use the helper to populate the RAM fields in kB */
     ram->total      = str_parse_value(info, "MemTotal", "kB");
     ram->free       = str_parse_value(info, "MemFree", "kB");
     ram->available  = str_parse_value(info, "MemAvailable", "kB");
@@ -34,33 +32,9 @@ ram_get_info(void)
     return ram;
 }
 
-void
-free_ram(RAM *ram)
+void free_ram(RAM *ram)
 {
     if (ram != NULL) {
         free(ram);
     }
-}
-
-cJSON *
-ram_to_json_obj(const RAM *ram)
-{
-    cJSON *obj = cJSON_CreateObject();
-    if (ram == NULL) {
-        return obj;
-    }
-
-    cJSON_AddNumberToObject(obj, "total", ram->total);
-    cJSON_AddNumberToObject(obj, "free", ram->free);
-    cJSON_AddNumberToObject(obj, "available", ram->available);
-    cJSON_AddNumberToObject(obj, "buffers", ram->buffers);
-    cJSON_AddNumberToObject(obj, "cached", ram->cached);
-    cJSON_AddNumberToObject(obj, "swap_total", ram->swap_total);
-    cJSON_AddNumberToObject(obj, "swap_free", ram->swap_free);
-    cJSON_AddNumberToObject(obj, "zswap", ram->zswap);
-    cJSON_AddNumberToObject(obj, "zswapped", ram->zswapped);
-    cJSON_AddNumberToObject(obj, "dirty", ram->dirty);
-    cJSON_AddNumberToObject(obj, "per_cpu", ram->per_cpu);
-
-    return obj;
 }

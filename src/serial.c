@@ -5,8 +5,7 @@
 #include <termios.h>
 #include <unistd.h>
 
-int
-serial_open(const char *port, speed_t baud)
+int serial_open(const char *port, speed_t baud)
 {
     if (port == NULL) {
         fprintf(stderr, "error: serial port path is NULL\n");
@@ -75,8 +74,7 @@ serial_open(const char *port, speed_t baud)
 }
 
 
-ssize_t
-serial_write(int serial_port, const char *buff)
+ssize_t serial_write(int serial_port, const char *buff)
 {
     if (serial_port < 0 || buff == NULL) {
         return -1;
@@ -103,8 +101,7 @@ serial_write(int serial_port, const char *buff)
     return total_written;
 }
 
-void
-serial_close(int serial_port)
+void serial_close(int serial_port)
 {
     if (serial_port >= 0) {
         tcdrain(serial_port);

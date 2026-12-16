@@ -1,7 +1,6 @@
 #pragma once
 
 #include <stdint.h>
-#include <cJSON.h>
 
 typedef struct {
     uint64_t total;
@@ -17,6 +16,6 @@ typedef struct {
     uint64_t per_cpu;
 } RAM;
 
-cJSON *ram_to_json_obj(const RAM *ram);
 RAM *ram_get_info(void);
+
 void free_ram(RAM *ram);
