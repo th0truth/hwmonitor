@@ -1,7 +1,8 @@
 #pragma once
 
-#include <inttypes.h>
-
+#ifdef __cplusplus
+extern "C" {
+#endif
 typedef struct {
     uint16_t capacity;
     float voltage_min_design;
@@ -22,3 +23,8 @@ typedef struct {
 BATTERY *battery_get_info(void);
 
 void free_battery(BATTERY *battery);
+
+#ifdef __cplusplus 
+}
+#endif
+

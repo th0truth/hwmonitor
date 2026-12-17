@@ -67,6 +67,9 @@ compile_commands.json
 !CPackConfig.cmake
 !CPackSourceConfig.cmake
 
+# Make
+Makefile
+
 # CPack outputs
 CPackConfig.cmake
 CPackSourceConfig.cmake
