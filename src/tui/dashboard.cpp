@@ -2,6 +2,7 @@
 
 #include "tui/dashboard.hpp"
 #include "cpu.h"
+#include "battery.h"
 
 static
 ftxui::Component cpu_panel(void)
@@ -50,10 +51,68 @@ ftxui::Component cpu_panel(void)
     });
 }
 
+static
+ftxui::Component battery_panel(void)
+{
+    auto battery_context = ftxui::Renderer([&] {
+        BATTERY *battery = battery_get_info();
+
+        ftxui::Element left_panel = ftxui::vbox({
+            ftxui::text("Capacity"),
+            ftxui::text("Status"),
+            ftxui::text("Level"),
+            ftxui::text("Technology"),
+            ftxui::text("Supply Name"),
+            ftxui::text("Supply Type"),
+            ftxui::text("Manufacturer"),
+            ftxui::text("Model"),
+            ftxui::text("Serial"),
+            ftxui::text("Vol. Min"),
+            ftxui::text("Vol. Now"),
+            ftxui::text("Energy Full"),
+            ftxui::text("Energy Now")
+        }) | ftxui::border;
+
+        ftxui::Element right_panel = ftxui::vbox({
+            ftxui::text(std::to_string(battery->capacity) + "%"),
+            ftxui::text(battery->status),
+            ftxui::text(battery->capacity_level),
+            ftxui::text(battery->technology),
+            ftxui::text(battery->supply_name),
+            ftxui::text(battery->supply_type),
+            ftxui::text(battery->manufacturer),
+            ftxui::text(battery->model_name),
+            ftxui::text(battery->serial),
+            ftxui::text(std::to_string(battery->voltage_min_design) + " V"),
+            ftxui::text(std::to_string(battery->voltage_now) + " V"),
+            ftxui::text(std::to_string(battery->energy_full) + " Wh"),
+            ftxui::text(std::to_string(battery->energy_now) + " Wh")
+        }) | ftxui::border | ftxui::flex;
+
+        return ftxui::vbox({
+            ftxui::hbox({left_panel, right_panel}) | ftxui::flex,
+        });
+    });
+
+    return ftxui::Window({
+        .inner = battery_context,
+        .title = "Battery",
+        .left = 0,
+        .top = 9,
+        .width = 32,
+        .height = 17,
+        .resize_left = false,
+        .resize_right = false,
+        .resize_top = false,
+        .resize_down = false
+    });
+}
+
 ftxui::Component get_dashboard(void)
 {
     auto window_container = ftxui::Container::Stacked({
-        cpu_panel()
+        cpu_panel(),
+        battery_panel()
     });
 
     return ftxui::Container::Vertical({
