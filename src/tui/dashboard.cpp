@@ -8,11 +8,36 @@
 #include "battery.h"
 #include "mainboard.h"
 
+inline ftxui::Component make_window(
+    ftxui::Component inner, std::string title,
+    int left, int top, int width, int height
+)
+{
+    return ftxui::Window({
+        .inner = std::move(inner),
+        .title = std::move(title),
+        .left = left,
+        .top = top,
+        .width = width,
+        .height = height,
+        .resize_left = false,
+        .resize_right = false,
+        .resize_top = false,
+        .resize_down = false
+    });
+}
+
 static
 ftxui::Component cpu_panel(void)
 {
-    auto cpu_context = ftxui::Renderer([&] {
+    auto cpu_context = ftxui::Renderer([] {
         CPU* cpu = cpu_get_info();
+
+        if (cpu == nullptr) {
+            return ftxui::text("CPU information unavailable")
+                | ftxui::color(ftxui::Color::Red)
+                | ftxui::center;
+        }
 
         auto left_panel = ftxui::vbox({
             ftxui::text("Vendor"),
@@ -20,7 +45,7 @@ ftxui::Component cpu_panel(void)
             ftxui::text("Arch"),
             ftxui::text("Cores"),
             ftxui::text("Freq")
-        }) | ftxui::border;
+        });
 
         auto right_panel = ftxui::vbox({
             ftxui::text(cpu->vendor_id),
@@ -34,32 +59,28 @@ ftxui::Component cpu_panel(void)
                 std::format("{:.2f} Mhz", cpu->min_MHz) + " - " +
                 std::format("{:.2f} Mhz", cpu->max_MHz)
             )
-        }) | ftxui::border | ftxui::flex;
+        }) | ftxui::flex;
 
-        return ftxui::vbox({
-            ftxui::hbox({left_panel, right_panel}) | ftxui::flex,
+        return ftxui::hbox({
+            left_panel | ftxui::border | ftxui::flex,
+            right_panel | ftxui::border | ftxui::flex,
         });
     });
 
-    return ftxui::Window({
-        .inner = cpu_context,
-        .title = "CPU",
-        .left = 0,
-        .top = 0,
-        .width = 60,
-        .height = 9,
-        .resize_left = false,
-        .resize_right = false,
-        .resize_top = false,
-        .resize_down = false
-    });
+    return make_window(cpu_context, "CPU", 0, 0, 60, 9);
 }
 
 static
 ftxui::Component battery_panel(void)
 {
-    auto battery_context = ftxui::Renderer([&] {
+    auto battery_context = ftxui::Renderer([] {
         BATTERY *battery = battery_get_info();
+
+        if (battery == nullptr) {
+            return ftxui::text("Battery information unavailable")
+                | ftxui::color(ftxui::Color::Red)
+                | ftxui::center;
+        }
 
         auto left_panel = ftxui::vbox({
             ftxui::text("Capacity"),
@@ -75,7 +96,7 @@ ftxui::Component battery_panel(void)
             ftxui::text("Vol. Now"),
             ftxui::text("Energy Full"),
             ftxui::text("Energy Now")
-        }) | ftxui::border;
+        });
 
         auto right_panel = ftxui::vbox({
             ftxui::text(std::to_string(battery->capacity) + "%"),
@@ -91,31 +112,27 @@ ftxui::Component battery_panel(void)
             ftxui::text(std::to_string(battery->voltage_now) + " V"),
             ftxui::text(std::to_string(battery->energy_full) + " Wh"),
             ftxui::text(std::to_string(battery->energy_now) + " Wh")
-        }) | ftxui::border | ftxui::flex;
+        }) | ftxui::flex;
 
-        return ftxui::vbox({
-            ftxui::hbox({left_panel, right_panel}) | ftxui::flex,
+        return ftxui::hbox({
+            left_panel | ftxui::border | ftxui::flex,
+            right_panel | ftxui::border | ftxui::flex,
         });
     });
 
-    return ftxui::Window({
-        .inner = battery_context,
-        .title = "Battery",
-        .left = 62,
-        .top = 0,
-        .width = 32,
-        .height = 17,
-        .resize_left = false,
-        .resize_right = false,
-        .resize_top = false,
-        .resize_down = false
-    });
+    return make_window(battery_context, "BATTERY", 62, 0, 32, 17);
 }
 
 static ftxui::Component mainboard_panel(void)
 {
     auto mainboard_context = ftxui::Renderer([] {
         MAINBOARD *mainboard = mainboard_get_info();
+
+        if (mainboard == nullptr) {
+            return ftxui::text("Mainboard information unavailable")
+                | ftxui::color(ftxui::Color::Red)
+                | ftxui::center;
+        }
 
         auto left_panel = ftxui::vbox({
             ftxui::text("Vendor"),
@@ -143,18 +160,7 @@ static ftxui::Component mainboard_panel(void)
         });
     });
 
-    return ftxui::Window({
-        .inner = mainboard_context,
-        .title = "Mainboard",
-        .left = 0,
-        .top = 9,
-        .width = 60,
-        .height = 11,
-        .resize_left = false,
-        .resize_right = false,
-        .resize_top = false,
-        .resize_down = false
-    });
+    return make_window(mainboard_context, "MAINBOARD", 0, 9, 60, 11);
 }
 ftxui::Component get_dashboard(void)
 {
