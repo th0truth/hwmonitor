@@ -62,7 +62,7 @@ void fetch_hardware(const Config *config, SystemHardware *hw)
     }
 }
 
-void format_size(char *target_format, uint64_t bytes, char *buffer, size_t buf_size)
+void format_size(const char *target_format, uint64_t bytes, char *buffer, size_t buf_size)
 {
     const char *suffixes[] = {"EiB", "PiB", "TiB", "GiB", "MiB", "KiB", "B"};
     uint64_t multiplier = 1ULL << 60;
