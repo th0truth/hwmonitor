@@ -1,4 +1,5 @@
 #include <string>
+#include <format>
 #include "base.h"
 
 #include <ftxui/dom/table.hpp>
@@ -48,9 +49,9 @@ ftxui::Component cpu_panel(void)
         });
 
         auto right_panel = ftxui::vbox({
-            ftxui::text(cpu->vendor_id),
-            ftxui::text(cpu->model_name),
-            ftxui::text(cpu->arch),
+            ftxui::text(STR_OR_UNK(cpu->vendor_id)),
+            ftxui::text(STR_OR_UNK(cpu->model_name)),
+            ftxui::text(STR_OR_UNK(cpu->arch)),
             ftxui::text(
                 std::to_string(cpu->total_cores) + " Physical " + "/ " +
                 std::to_string(cpu->total_threads) + " Logical"
@@ -60,6 +61,8 @@ ftxui::Component cpu_panel(void)
                 std::format("{:.2f} Mhz", cpu->max_MHz)
             )
         }) | ftxui::flex;
+        
+        free_cpu(cpu);
 
         return ftxui::hbox({
             left_panel | ftxui::border | ftxui::flex,
@@ -100,19 +103,21 @@ ftxui::Component battery_panel(void)
 
         auto right_panel = ftxui::vbox({
             ftxui::text(std::to_string(battery->capacity) + "%"),
-            ftxui::text(battery->status),
-            ftxui::text(battery->capacity_level),
-            ftxui::text(battery->technology),
-            ftxui::text(battery->supply_name),
-            ftxui::text(battery->supply_type),
-            ftxui::text(battery->manufacturer),
-            ftxui::text(battery->model_name),
-            ftxui::text(battery->serial),
+            ftxui::text(STR_OR_UNK(battery->status)),
+            ftxui::text(STR_OR_UNK(battery->capacity_level)),
+            ftxui::text(STR_OR_UNK(battery->technology)),
+            ftxui::text(STR_OR_UNK(battery->supply_name)),
+            ftxui::text(STR_OR_UNK(battery->supply_type)),
+            ftxui::text(STR_OR_UNK(battery->manufacturer)),
+            ftxui::text(STR_OR_UNK(battery->model_name)),
+            ftxui::text(STR_OR_UNK(battery->serial)),
             ftxui::text(std::to_string(battery->voltage_min_design) + " V"),
             ftxui::text(std::to_string(battery->voltage_now) + " V"),
             ftxui::text(std::to_string(battery->energy_full) + " Wh"),
             ftxui::text(std::to_string(battery->energy_now) + " Wh")
         }) | ftxui::flex;
+
+        free_battery(battery);
 
         return ftxui::hbox({
             left_panel | ftxui::border | ftxui::flex,
@@ -145,14 +150,16 @@ static ftxui::Component mainboard_panel(void)
         });
 
         auto right_panel = ftxui::vbox({
-            ftxui::text(mainboard->sys_vendor),
-            ftxui::text(mainboard->product_name),
-            ftxui::text(mainboard->product_family),
-            ftxui::text(mainboard->product_sku),
-            ftxui::text(mainboard->board_vendor),
-            ftxui::text(mainboard->board_name),
+            ftxui::text(STR_OR_UNK(mainboard->sys_vendor)),
+            ftxui::text(STR_OR_UNK(mainboard->product_name)),
+            ftxui::text(STR_OR_UNK(mainboard->product_family)),
+            ftxui::text(STR_OR_UNK(mainboard->product_sku)),
+            ftxui::text(STR_OR_UNK(mainboard->board_vendor)),
+            ftxui::text(STR_OR_UNK(mainboard->board_name)),
             ftxui::text(STR_OR_UNK(mainboard->serial))
         });
+
+        free_mainboard(mainboard);
 
         return ftxui::hbox({
             left_panel | ftxui::border | ftxui::flex,
