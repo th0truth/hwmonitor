@@ -92,19 +92,6 @@ void display_ram(const RAM *ram)
         return;
     }
 
-    /* Calculation for actual "used" application memory */
-    uint64_t used = ram->total - ram->free - ram->buffers - ram->cached;
-
-    /* Prevent underflow just in case kernel reports weird numbers during race conditions */
-    if (ram->total < (ram->free + ram->buffers + ram->cached)) {
-        used = 0;
-    }
-
-    uint64_t swap_used = ram->swap_total > ram->swap_free ? (ram->swap_total - ram->swap_free) : 0;
-
-    /* Calculate percentages */
-    double ram_pct = ram->total > 0 ? ((double)used / ram->total) * 100.0 : 0.0;
-
     /* Format the numbers into strings */
     char total_str[32];
     char free_str[32];
@@ -124,7 +111,7 @@ void display_ram(const RAM *ram)
 
     format_size("GiB", ram->total * 1024ULL, total_str, sizeof(total_str));
     format_size("GiB", ram->free * 1024ULL, free_str, sizeof(free_str));
-    format_size("GiB", used * 1024ULL, used_str, sizeof(used_str));
+    format_size("GiB", ram->used * 1024ULL, used_str, sizeof(used_str));
     format_size("GiB", ram->available * 1024ULL, avail_str, sizeof(avail_str));
     format_size("GiB", ram->buffers * 1024ULL, buffers_str, sizeof(buffers_str));
     format_size("GiB", ram->cached * 1024ULL, cached_str, sizeof(cached_str));
@@ -132,7 +119,7 @@ void display_ram(const RAM *ram)
 
     format_size("GiB", ram->swap_total * 1024ULL, swap_tot_str, sizeof(swap_tot_str));
     format_size("GiB", ram->swap_free * 1024ULL, swap_free_str, sizeof(swap_free_str));
-    format_size("GiB", swap_used * 1024ULL, swap_used_str, sizeof(swap_used_str));
+    format_size("GiB", ram->swap_used * 1024ULL, swap_used_str, sizeof(swap_used_str));
 
     format_size("MiB", ram->zswap * 1024ULL, zswap_str, sizeof(zswap_str));
     format_size("MiB", ram->zswapped * 1024ULL, zswapped_str, sizeof(zswapped_str));
@@ -143,7 +130,7 @@ void display_ram(const RAM *ram)
 
     print_field("Total",      "%s", total_str);
     print_field("Free",       "%s", free_str);
-    print_field("Used",       "%s (%.1f%%)", used_str, ram_pct);
+    print_field("Used",       "%s (%.1f%%)", used_str, ram->used_pct);
     print_field("Available",  "%s", avail_str);
     print_field("Buffers",    "%s", buffers_str);
     print_field("Cached",     "%s", cached_str);
