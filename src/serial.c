@@ -84,7 +84,7 @@ ssize_t serial_write(int serial_port, const char *buff)
     ssize_t buff_size = strlen(buff);
 
     while (total_written < buff_size) {
-        ssize_t written = write(serial_port, buff, buff_size - total_written);
+        ssize_t written = write(serial_port, buff + total_written, buff_size - total_written);
 
         if (written < 0) {
             if (errno == EINTR) {

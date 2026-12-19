@@ -212,9 +212,10 @@ void display_battery(const BATTERY *battery)
     print_field("Serial",         "%s", STR_OR_UNK(battery->serial));
     print_field("Voltage Min",    "%.2f V", battery->voltage_min_design);
     print_field("Voltage Now",    "%.2f V", battery->voltage_now);
-    print_field("Energy Full",    "%.2f Wh", battery->energy_full_design);
+    print_field("Energy Full",    "%.2f Wh", battery->energy_full);
+    print_field("Energy Design",  "%.2f Wh", battery->energy_full_design);
     print_field("Energy Now",     "%.2f Wh", battery->energy_now);
-
+    
     print_footer();
 }
 
