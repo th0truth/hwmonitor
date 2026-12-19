@@ -10,6 +10,10 @@
 #include "storage.h"
 #include "network.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct {
     char *ai_prompt;
     char *output_file;
@@ -44,10 +48,14 @@ typedef struct {
 void fetch_hardware(const Config *config, SystemHardware *hw);
 void free_hardware(SystemHardware *hw);
 
-void format_size(char *target_format, uint64_t bytes, char *buffer, size_t buf_size);
+void format_size(const char *target_format, uint64_t bytes, char *buffer, size_t buf_size);
 
 void output_json(const Config *config, const SystemHardware *hw);
 void output_plaintext(const SystemHardware *hw);
 
 void parse_arguments(int argc, char **argv, Config *config);
 void print_usage(const char *prog_name);
+
+#ifdef __cplusplus
+}
+#endif

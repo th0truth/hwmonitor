@@ -3,6 +3,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+
 typedef struct {
     uint16_t capacity;
     float voltage_min_design;
