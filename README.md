@@ -44,7 +44,7 @@ sudo apt install build-essential cmake libcurl4-openssl-dev git
 sudo pacman -S base-devel cmake curl git
 
 # Fedora / RHEL
-sudo dnf install gcc g++ make libcurl-devel
+sudo dnf install gcc gcc-c++ make cmake git libcurl-devel
 ```
 
 ### Build and Install
@@ -61,7 +61,7 @@ sudo cmake --install build
 ### Test Suite
 
 ```bash
-make test
+ctest --test-dir build --output-on-failure
 ```
 
 ## Usage

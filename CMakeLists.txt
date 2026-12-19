@@ -99,3 +99,13 @@ if(ENABLE_TUI AND TARGET hwmonitor-tui)
         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
     )
 endif()
+
+enable_testing()
+
+foreach(t test_format_size test_parse_arguments)
+    add_executable(${t} tests/${t}.c tests/test_support.c src/util.c)
+    target_include_directories(${t} PRIVATE include)
+    target_compile_options(${t} PRIVATE -UNDEBUG)
+    add_test(NAME ${t} COMMAND ${t})
+endforeach()
+
