@@ -1,82 +1,146 @@
 # Contributing to hwmonitor
 
-First off, thank you for considering contributing to **hwmonitor**! It's people like you that make open source tools great.
+Thanks for helping out! This guide covers how to build the project, how the code is written, and how to submit a change. Please be respectful in issues and reviews.
 
-This document provides a set of guidelines for contributing to the repository.
+## Getting Started
 
----
+You need Linux, a C11 compiler, a C++20 compiler (for the TUI), `cmake` >= 3.25 and the `libcurl` headers. See the [README](README.md#requirements-and-build) for install commands.
 
-## 1. Code of Conduct
+```bash
+git clone --recursive https://github.com/th0truth/hwmonitor.git
+cd hwmonitor
 
-By participating in this project, you agree to maintain a respectful, inclusive, and harassment-free environment for everyone. Please be kind and professional in all interactions.
+cmake -B build
+cmake --build build -j
+ctest --test-dir build --output-on-failure
+```
 
-## 2. Getting Started
+If you cloned without `--recursive`, run `git submodule update --init --recursive`.
 
-### Prerequisites
-*   A Linux environment (the tool relies heavily on Linux-specific filesystems like `sysfs` and `procfs`).
-*   `gcc` (or `clang`) and `make` installed.
-*   `libcurl` development headers (`libcurl4-openssl-dev` on Debian/Ubuntu, `curl` on Arch, `libcurl-devel` on Fedora/RHEL).
-*   Familiarity with C11.
+Binaries are placed in `build/build/`. To skip the TUI and its FTXUI download, configure with `-DENABLE_TUI=OFF`.
 
-### Setup
-1. Fork the repository on GitHub.
-2. Clone the repository (or your fork) locally **with submodules**:
-   ```bash
-   git clone --recursive https://github.com/th0truth/hwmonitor.git
-   ```
-   If you already cloned without `--recursive`, initialize the `cJSON` submodule with:
-   ```bash
-   git submodule update --init --recursive
-   ```
-3. Create a new branch for your feature or bug fix:
-   ```bash
-   git checkout -b feature/my-new-feature
-   ```
+## Project Layout
 
-## 3. Development Guidelines
+| Path | Purpose |
+|---|---|
+| `src/linux/hardware/` | Hardware discovery, one file per component |
+| `src/linux/file.c`, `src/linux/io.c` | File reading, sysfs and string parsing helpers |
+| `src/display.c`, `src/theme.c` | Terminal output |
+| `src/json.c` | JSON output |
+| `src/api/` | HTTP and Groq API |
+| `src/tui/` | FTXUI dashboard (C++) |
+| `include/` | Headers |
+| `tests/` | Unit tests |
 
-**hwmonitor** is built with extreme performance, modularity, and memory safety in mind. Please adhere to the following when writing code:
+## Design Rules
 
-### Architecture
-*   **No Shell Commands:** Do not use `system()`, `popen()`, or execute external binaries (like `lspci` or `dmidecode`). All hardware discovery must be done by parsing standard Linux interfaces (`/sys/`, `/proc/`, etc.).
-*   **Modularity:** Keep hardware logic separated under `src/linux/hardware/` (e.g., `cpu.c`, `storage.c`) with corresponding headers in `include/`. New hardware modules should not tightly couple with other hardware modules.
-*   **Minimal Dependencies:** We aim to keep dependencies to an absolute minimum to maintain a tiny footprint. We currently use `cJSON` (via git submodule in `vendor/cJSON`) for serialization, and `libcurl` for AI network requests. Please discuss before adding any new system-wide dependencies.
-*   **Separation of Concerns:** Keep hardware discovery logic in `src/linux/` separate from external API integrations in `src/api/`.
+- **No external commands.** Don't use `system()` or `popen()`, or run tools like `lspci`. Read `/sys`, `/proc` and similar interfaces directly.
+- **Keep layers separate.** Code in `src/linux/hardware/` collects data. It doesn't print, build JSON or make network requests.
+- **Keep components independent.** One hardware module shouldn't depend on another.
+- **Ask before adding a dependency.** Open an issue first.
 
-### Code Style
-Please match the formatting used throughout `src/` and `include/`:
-*   **Indentation:** Use 4 spaces for indentation (no tabs).
-*   **Braces:** Always use braces on `if`/`for`/`while` blocks, including single-statement blocks.
-    ```c
-    // Bad
-    if (ptr == NULL)
-        return -1;
+## Code Style
 
-    // Good
-    if (ptr == NULL) {
-        return -1;
+### Formatting
+
+- Indent with 4 spaces, never tabs.
+- Put a function's opening brace on its own line. For everything else, keep it on the same line.
+- Always use braces, even for a single statement.
+- Bind `*` to the name: `char *str`, not `char* str`.
+- Use `/* ... */` for comments in C code. Explain why, not what.
+
+### Functions
+
+Put `static` on its own line, with the return type and name on the next. Public functions start with the return type. Write `(void)` when there are no parameters.
+
+```c
+static
+float cpu_get_usage(void)
+{
+    ...
+}
+
+CPU *cpu_get_info(void)
+{
+    ...
+}
+```
+
+### Naming
+
+| What | Style | Example |
+|---|---|---|
+| Functions | `snake_case`, component first | `battery_get_info()` |
+| Free functions | `free_` + component | `free_battery()` |
+| Variables and fields | `snake_case` | `energy_full` |
+| Macros and constants | `UPPER_SNAKE_CASE` | `MAX_GPUS` |
+| Hardware structs | Component name | `CPU`, `BATTERY`, `Network` |
+| Other types | `PascalCase` | `SystemHardware` |
+
+### Pointers and Errors
+
+- Compare pointers explicitly: `ptr == NULL`, not `!ptr`. Booleans are used directly: `if (!found)`.
+- Check every allocation, and return early on failure.
+- Return `NULL` when hardware is missing. Leave a field `NULL` when its value is missing, and print it with `STR_OR_UNK()`.
+- Print errors to `stderr` as `error: ...`.
+
+### Headers
+
+- Start with `#pragma once`.
+- If the TUI includes the header, wrap its declarations in `extern "C"` behind `#ifdef __cplusplus`, as in `include/cpu.h`.
+
+### Example
+
+```c
+RAM *ram_get_info(void)
+{
+    RAM *ram = calloc(1, sizeof(*ram));
+    if (ram == NULL) {
+        return NULL;
     }
-    ```
-*   **Functions:** Place the return type on its own line above the function name.
-*   **Null Checks:** Prefer explicit `ptr == NULL` / `ptr != NULL` checks for pointers.
-*   **Pointers:** Bind the asterisk to the variable, not the type (e.g., `char *str`, not `char* str`).
 
-### Memory Safety
-*   This project has a zero-leak policy.
-*   Every allocated struct must have a corresponding deep-free function (e.g., `free_cpu()`, `free_battery()`).
-*   Ensure all dynamically allocated strings inside structs are freed before the struct itself is freed.
+    char *info = file_read_stripped("/proc/meminfo", NULL, false);
+    if (info == NULL) {
+        free(ram);
+        return NULL;
+    }
 
-## 4. Submitting Changes
+    ram->total = str_parse_value(info, "MemTotal", "kB");
 
-1.  **Build and test your changes:** Run `make clean && make && make test` and ensure the binary and unit tests under `tests/` build and pass without errors or compiler warnings. Add or update unit tests when changing shared utilities or parsing logic.
-2.  **Verify memory:** Use tools like `valgrind` to ensure your new features do not introduce memory leaks (test both standard and API paths):
-    ```bash
-    valgrind ./build/hwmonitor --all
-    # and if testing AI features (requires GROQ_API_KEY):
-    GROQ_API_KEY="gsk_..." valgrind ./build/hwmonitor --cpu --ai "Test prompt"
-    ```
-3.  **Commit:** Write clear, concise commit messages.
-4.  **Push:** Push your branch to your fork.
-5.  **Pull Request:** Open a Pull Request against the `master` branch. Provide a detailed description of what your PR does and why it is necessary.
+    free(info);
+    return ram;
+}
+```
 
-We look forward to reviewing your contributions!
+## Memory
+
+The project has a zero-leak policy:
+
+- Each hardware struct has a `free_*()` function that frees every string it owns, then the struct. When you add a `char *` field, free it there.
+- Use `DEFINE_FREE_ARRAY` for lists of structs.
+- Strings returned by `file_read_stripped()`, `sysfs_read_attr_fmt()` and `str_find_value()` belong to the caller.
+
+## Adding a Hardware Component
+
+1. Add `include/<name>.h` with the struct, `<name>_get_info()` and `free_<name>()`. For components with several devices, use `<name>_get_all()` and `sysfs_enumerate()`.
+2. Implement it in `src/linux/hardware/<name>.c`, and add the file to `CMakeLists.txt`.
+3. Add it to `SystemHardware` and `Config` in `include/util.h`, then to fetching, freeing, plain-text output and option parsing in `src/util.c`.
+4. Add `display_<name>()` in `src/display.c` and `<name>_to_json_obj()` in `src/json.c`.
+5. Add stubs to `tests/test_support.c`, and the new option to the README.
+
+## Submitting Changes
+
+1. Branch from `master`, using a name like `feat/cpu-times`, `fix/ram-usage` or `refactor/clean`.
+2. Build without new warnings, and run the tests. Add tests when you change parsing or shared helpers.
+3. Check for memory errors and leaks:
+
+   ```bash
+   cmake -B build/asan -DCMAKE_BUILD_TYPE=Debug -DENABLE_TUI=OFF \
+       -DCMAKE_C_FLAGS="-Wall -Wextra -fsanitize=address,undefined"
+   cmake --build build/asan -j
+   ./build/asan/build/hwmonitor --all
+   ```
+
+   Or use `valgrind --leak-check=full ./build/build/hwmonitor --all` with the normal build.
+4. Write commit messages as `type(scope): summary`, for example `feat(tui): add battery panel`. Common types are `feat`, `fix`, `refactor`, `docs` and `chore`. The scope is optional.
+5. Open a pull request against `master` that says what changed and why.

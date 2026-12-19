@@ -108,7 +108,7 @@ void free_hardware(SystemHardware *hw)
     }
 
     if (hw->os != NULL) {
-        free(hw->os);
+        free_os(hw->os);
     }
 
     if (hw->ram != NULL) {

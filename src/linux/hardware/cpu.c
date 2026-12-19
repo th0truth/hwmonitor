@@ -1,9 +1,10 @@
+#include <sys/utsname.h>
+#include <string.h>
+#include <time.h>
+
 #include "base.h"
 #include "file.h"
 #include "io.h"
-#include <string.h>
-#include <inttypes.h>
-#include <time.h>
 #include "cpu.h"
 
 static
@@ -120,23 +121,15 @@ float cpu_get_total_freq_mhz(uint16_t core_id, const char *filename)
     return khz / 1000.0f;
 }
 
-
-
 static
-char *cpu_get_arch(const char *flags)
+char *cpu_get_arch(void)
 {
-    if (flags == NULL) {
-        return strdup("x86");
+    struct utsname buffer;
+    if (uname(&buffer) < 0) {
+        return NULL;
     }
 
-    char *flag = str_find_value(flags, "lm", NULL);
-    if (flag == NULL) {
-        return strdup("x86"); 
-    }
-
-    free(flag);
-
-    return strdup("x86_64"); 
+    return strdup(buffer.machine);
 }
 
 CPU *cpu_get_info(void)
@@ -155,7 +148,7 @@ CPU *cpu_get_info(void)
     cpu->vendor_id      = str_find_value(cpu_info, "vendor_id", "\n");
     cpu->model_name     = str_find_value(cpu_info, "model name", "\n");
     cpu->flags          = str_find_value(cpu_info, "flags", "\n");
-    cpu->arch           = cpu_get_arch(cpu->flags);
+    cpu->arch           = cpu_get_arch();
     cpu->curr_usage     = cpu_get_usage();
 
     cpu->online_cores   = cpu_get_total_cores();
@@ -185,6 +178,7 @@ void free_cpu(CPU *cpu)
     }
     free(cpu->vendor_id);
     free(cpu->model_name);
-free(cpu->flags);
+    free(cpu->arch);
+    free(cpu->flags);
     free(cpu);
 }

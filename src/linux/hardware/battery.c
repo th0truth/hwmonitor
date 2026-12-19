@@ -12,7 +12,7 @@ BATTERY *battery_get_info(void)
 
     /* Search for an active battery interface (typically BAT0 to BAT5) */
     for (int i = 0; i < 5; ++i) {
-        uevent = sysfs_read_attr_fmt("=", "/sys/class/power_supply/BAT%d/uevent", i);
+        uevent = sysfs_read_attr_fmt("", "/sys/class/power_supply/BAT%d/uevent", i);
 
         if (uevent != NULL) {
             found = true;
@@ -35,7 +35,7 @@ BATTERY *battery_get_info(void)
     battery->voltage_min_design = str_parse_value(uevent, "POWER_SUPPLY_VOLTAGE_MIN_DESIGN", "\n") / SYSFS_UNIT_CONVERSION;
     battery->voltage_now        = str_parse_value(uevent, "POWER_SUPPLY_VOLTAGE_NOW", "\n") / SYSFS_UNIT_CONVERSION;
     battery->energy_full_design = str_parse_value(uevent, "POWER_SUPPLY_ENERGY_FULL_DESIGN", "\n") / SYSFS_UNIT_CONVERSION;
-    battery->energy_full        = str_parse_value(uevent, "POWER_SUPPLY_ENERGY_FULL", "\n") / SYSFS_UNIT_CONVERSION;
+    battery->energy_full        = str_parse_value(uevent, "POWER_SUPPLY_ENERGY_FULL=", "\n") / SYSFS_UNIT_CONVERSION;
     battery->energy_now         = str_parse_value(uevent, "POWER_SUPPLY_ENERGY_NOW", "\n") / SYSFS_UNIT_CONVERSION;
 
     /* Parse string values for vendor and state */
