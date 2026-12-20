@@ -7,7 +7,6 @@
 #include "io.h"
 #include "cpu.h"
 
-static
 bool cpu_read_times(CPUTimes *out)
 {
     char *stat = file_read_stripped("/proc/stat", NULL, false);
@@ -28,7 +27,6 @@ bool cpu_read_times(CPUTimes *out)
     return n == 8;
 }
 
-static
 float cpu_usage_percent(const CPUTimes *a, const CPUTimes *b)
 {
     uint64_t idle_a = a->idle + a->iowait;

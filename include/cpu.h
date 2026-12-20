@@ -1,5 +1,6 @@
 #pragma once
 
+#include <stdbool.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -36,6 +37,9 @@ typedef struct {
 
 
 CPU *cpu_get_info(void);
+
+bool cpu_read_times(CPUTimes *out);
+float cpu_usage_percent(const CPUTimes *a, const CPUTimes *b);
 
 void free_cpu(CPU *cpu);
 
