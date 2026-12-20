@@ -1,5 +1,5 @@
-#include <ftxui/component/app.hpp>
-#include <ftxui/component/component.hpp>
-#include <ftxui/dom/elements.hpp> 
+#pragma once
+
+#include "tui/base.hpp"
 
 ftxui::Component get_dashboard(void);

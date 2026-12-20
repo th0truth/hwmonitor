@@ -5,6 +5,7 @@
 #include <ftxui/dom/table.hpp>
 
 #include "tui/dashboard.hpp"
+#include "tui/util.hpp"
 
 #include "cpu.h"
 #include "battery.h"
@@ -12,50 +13,6 @@
 #include "ram.h"
 
 #include "util.h"
-
-inline
-ftxui::Component make_window(
-    ftxui::Component inner, std::string title,
-    int left, int top, int width, int height
-)
-{
-    return ftxui::Window({
-        .inner = std::move(inner),
-        .title = std::move(title),
-        .left = left,
-        .top = top,
-        .width = width,
-        .height = height,
-        .resize_left = false,
-        .resize_right = false,
-        .resize_top = false,
-        .resize_down = false,
-        .render = [](const ftxui::WindowRenderState &state) {
-            return ftxui::dbox({
-                state.inner | ftxui::borderStyled(ftxui::ROUNDED, ftxui::Color::Cyan),
-                ftxui::vbox({
-                    ftxui::hbox({
-                        ftxui::emptyElement() | ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 1),
-                        ftxui::text(state.title) | ftxui::bold | ftxui::color(ftxui::Color::Cyan)
-                    }),
-                }),
-            }) | ftxui::clear_under;
-        }
-    });
-}
-
-inline
-ftxui::Element make_panel( ftxui::Element left_panel, ftxui::Element right_panel)
-{
-    return ftxui::hbox({
-        left_panel  | ftxui::color(ftxui::Color::GrayLight)
-                    | ftxui::borderStyled(ftxui::ROUNDED, ftxui::Color::GrayLight)
-                    | ftxui::flex,
-        right_panel | ftxui::bold
-                    | ftxui::borderStyled(ftxui::ROUNDED, ftxui::Color::GrayLight)
-                    | ftxui::flex
-    });
-}
 
 static
 ftxui::Component cpu_panel(void)

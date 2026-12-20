@@ -72,6 +72,7 @@ if(ENABLE_TUI)
     add_executable(hwmonitor-tui
         src/tui/hwmonitor_tui.cpp
         src/tui/dashboard.cpp
+        src/tui/util.cpp
     )
 
     target_include_directories(hwmonitor-tui PRIVATE
