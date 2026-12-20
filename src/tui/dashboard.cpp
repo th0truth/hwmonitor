@@ -51,7 +51,7 @@ ftxui::Component cpu_panel(void)
         return make_panel(left_panel, right_panel);
     });
 
-    return make_window(cpu_context, "CPU", 0, 0, 60, 9);
+    return make_window(cpu_context, "CPU");
 }
 
 static
@@ -78,8 +78,6 @@ ftxui::Component ram_panel(void)
         format_size("GiB", ram->available * 1024ULL, available_str, sizeof(available_str));
 
         format_size("GiB", ram->swap_total * 1024ULL, swap_total_str, sizeof(swap_total_str));
-        format_size("GiB", ram->swap_free * 1024ULL, swap_free_str, sizeof(swap_free_str));
-        format_size("GiB", ram->swap_used * 1024ULL, swap_used_str, sizeof(swap_used_str));
 
         auto left_panel = ftxui::vbox({
             ftxui::text("Total"),
@@ -87,8 +85,6 @@ ftxui::Component ram_panel(void)
             ftxui::text("Used"),
             ftxui::text("Available"),
             ftxui::text("Swap Total"),
-            ftxui::text("Swap Free"),
-            ftxui::text("Swap Used")
         });
         
         auto right_panel = ftxui::vbox({
@@ -96,9 +92,7 @@ ftxui::Component ram_panel(void)
             ftxui::text(free_str),
             ftxui::text(used_str),
             ftxui::text(available_str),
-            ftxui::text(swap_total_str),
-            ftxui::text(swap_free_str),
-            ftxui::text(swap_used_str)
+            ftxui::text(swap_total_str)
         }) | ftxui::center;
 
         free_ram(ram);
@@ -106,7 +100,7 @@ ftxui::Component ram_panel(void)
         return make_panel(left_panel, right_panel);
     });
 
-    return make_window(ram_context, "RAM", 62, 0, 32, 11);
+    return make_window(ram_context, "RAM");
 }
 
 static
@@ -143,7 +137,7 @@ ftxui::Component mainboard_panel(void)
         return make_panel(left_panel, right_panel);
     });
 
-    return make_window(mainboard_context, "MAINBOARD", 0, 9, 60, 11);
+    return make_window(mainboard_context, "MAINBOARD");
 }
 
 static
@@ -201,7 +195,7 @@ ftxui::Component battery_panel(void)
         return make_panel(left_panel, right_panel);
     });
 
-    return make_window(battery_context, "BATTERY", 62, 11, 32, 17);
+    return make_window(battery_context, "BATTERY");
 }
 
 ftxui::Component os_panel(void)
@@ -237,21 +231,26 @@ ftxui::Component os_panel(void)
         return make_panel(left_panel, right_panel);
     });
 
-    return make_window(os_context, "OPERATING SYSTEM", 0, 20, 60, 11);
+    return make_window(os_context, "OPERATING SYSTEM");
 }
 
 ftxui::Component get_dashboard(void)
 {
-    auto window_container = ftxui::Container::Stacked({
+    auto left_column = ftxui::Container::Vertical({
         cpu_panel(),
-        ram_panel(),
         mainboard_panel(),
-        battery_panel(),
-       os_panel() 
+        os_panel()
     });
 
-    return ftxui::Container::Vertical({
-        window_container,
+    auto right_column = ftxui::Container::Vertical({
+        ram_panel(),
+        battery_panel()
+    });
+    
+    return ftxui::Container::Horizontal({
+        left_column | ftxui::flex | ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 60),
+        gap,
+        right_column | ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 35)
     });
 }
 
