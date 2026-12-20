@@ -1,5 +1,7 @@
-#include <ftxui/component/app.hpp>
-#include <ftxui/component/component.hpp>
-#include <ftxui/dom/elements.hpp> 
+#pragma once
 
-ftxui::Component get_dashboard(void);
+
+#include "tui/base.hpp"
+#include "tui/sampler.hpp"
+
+ftxui::Component get_dashboard(const CPUSampler &sampler);

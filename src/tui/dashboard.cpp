@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <cmath>
 #include <string>
 #include <format>
 #include "base.h"
@@ -5,33 +7,16 @@
 #include <ftxui/dom/table.hpp>
 
 #include "tui/dashboard.hpp"
+#include "tui/sampler.hpp"
+#include "tui/util.hpp"
 
 #include "cpu.h"
 #include "battery.h"
 #include "mainboard.h"
 #include "ram.h"
+#include "os.h"
 
 #include "util.h"
-
-inline
-ftxui::Component make_window(
-    ftxui::Component inner, std::string title,
-    int left, int top, int width, int height
-)
-{
-    return ftxui::Window({
-        .inner = std::move(inner),
-        .title = std::move(title),
-        .left = left,
-        .top = top,
-        .width = width,
-        .height = height,
-        .resize_left = false,
-        .resize_right = false,
-        .resize_top = false,
-        .resize_down = false
-    });
-}
 
 static
 ftxui::Component cpu_panel(void)
@@ -39,9 +24,7 @@ ftxui::Component cpu_panel(void)
     auto cpu_context = ftxui::Renderer([] {
         CPU* cpu = cpu_get_info();
         if (cpu == nullptr) {
-            return ftxui::text("CPU information unavailable")
-                | ftxui::color(ftxui::Color::Red)
-                | ftxui::center;
+            return warning("CPU information unavailable");
         }
 
         auto left_panel = ftxui::vbox({
@@ -68,14 +51,47 @@ ftxui::Component cpu_panel(void)
         
         free_cpu(cpu);
 
-        return ftxui::hbox({
-            left_panel | ftxui::border | ftxui::flex,
-            right_panel | ftxui::border | ftxui::flex,
+        return make_panel(left_panel, right_panel);
+    });
+
+    return make_window(cpu_context, "CPU");
+}
+
+static
+ftxui::Component cpu_usage_panel(const CPUSampler &sampler)
+{
+    auto context = ftxui::Renderer([&sampler] {
+        const auto values = sampler.history();
+        if (values.empty()) {
+            return ftxui::text("Collecting data...") | ftxui::center;
+        }
+        
+        const auto [min, max] = std::minmax_element(values.begin(), values.end());
+        const float scale = std::clamp(std::ceil(*max / 10.0f) * 10.0f, 10.0f, 100.0f);
+
+        auto plot = ftxui::graph([values, scale](int width, int height) {
+            std::vector<int> out(width, -1);
+            const int count = std::min<int>(width, values.size());
+
+            for (int i = 0; i < count; ++i) {
+                const float pct = values[values.size() - count + i];
+                out[width - count + i] = std::lround(pct / scale * height);
+            }
+
+            return out;
+        });
+
+        return ftxui::vbox({
+            plot | ftxui::color(ACCENT)
+                 | ftxui::size(ftxui::HEIGHT, ftxui::EQUAL, 10),
+            ftxui::text(std::format("Now {:.0f}%  Min {:.0f}%  Max {:.0f}%",
+                values.back(), *min, *max)),
         });
     });
 
-    return make_window(cpu_context, "CPU", 0, 0, 60, 9);
+    return make_window(context, "CPU USAGE");
 }
+
 
 static
 ftxui::Component ram_panel(void)
@@ -83,9 +99,7 @@ ftxui::Component ram_panel(void)
     auto ram_context = ftxui::Renderer([] {
         RAM *ram = ram_get_info();
         if (ram == nullptr) {
-            return ftxui::text("RAM information unavailable")
-                | ftxui::color(ftxui::Color::Red)
-                | ftxui::center;
+            return warning("RAM information unavailable");
         }
 
         char total_str[32];
@@ -94,8 +108,6 @@ ftxui::Component ram_panel(void)
         char available_str[32];
 
         char swap_total_str[32];
-        char swap_free_str[32];
-        char swap_used_str[32];
 
         format_size("GiB", ram->total * 1024ULL, total_str, sizeof(total_str));
         format_size("GiB", ram->free * 1024ULL, free_str, sizeof(free_str));
@@ -103,8 +115,6 @@ ftxui::Component ram_panel(void)
         format_size("GiB", ram->available * 1024ULL, available_str, sizeof(available_str));
 
         format_size("GiB", ram->swap_total * 1024ULL, swap_total_str, sizeof(swap_total_str));
-        format_size("GiB", ram->swap_free * 1024ULL, swap_free_str, sizeof(swap_free_str));
-        format_size("GiB", ram->swap_used * 1024ULL, swap_used_str, sizeof(swap_used_str));
 
         auto left_panel = ftxui::vbox({
             ftxui::text("Total"),
@@ -112,8 +122,6 @@ ftxui::Component ram_panel(void)
             ftxui::text("Used"),
             ftxui::text("Available"),
             ftxui::text("Swap Total"),
-            ftxui::text("Swap Free"),
-            ftxui::text("Swap Used")
         });
         
         auto right_panel = ftxui::vbox({
@@ -121,20 +129,15 @@ ftxui::Component ram_panel(void)
             ftxui::text(free_str),
             ftxui::text(used_str),
             ftxui::text(available_str),
-            ftxui::text(swap_total_str),
-            ftxui::text(swap_free_str),
-            ftxui::text(swap_used_str)
+            ftxui::text(swap_total_str)
         }) | ftxui::center;
 
         free_ram(ram);
 
-        return ftxui::hbox({
-            left_panel | ftxui::border | ftxui::flex,
-            right_panel | ftxui::border | ftxui::flex,
-        });
+        return make_panel(left_panel, right_panel);
     });
 
-    return make_window(ram_context, "RAM", 62, 0, 32, 11);
+    return make_window(ram_context, "RAM");
 }
 
 static
@@ -143,9 +146,7 @@ ftxui::Component mainboard_panel(void)
     auto mainboard_context = ftxui::Renderer([] {
         MAINBOARD *mainboard = mainboard_get_info();
         if (mainboard == nullptr) {
-            return ftxui::text("Mainboard information unavailable")
-                | ftxui::color(ftxui::Color::Red)
-                | ftxui::center;
+            return warning("Mainboard information unavailable");
         }
 
         auto left_panel = ftxui::vbox({
@@ -170,13 +171,10 @@ ftxui::Component mainboard_panel(void)
 
         free_mainboard(mainboard);
 
-        return ftxui::hbox({
-            left_panel | ftxui::border | ftxui::flex,
-            right_panel | ftxui::border | ftxui::flex,
-        });
+        return make_panel(left_panel, right_panel);
     });
 
-    return make_window(mainboard_context, "MAINBOARD", 0, 9, 60, 11);
+    return make_window(mainboard_context, "MAINBOARD");
 }
 
 static
@@ -185,9 +183,7 @@ ftxui::Component battery_panel(void)
     auto battery_context = ftxui::Renderer([] {
         BATTERY *battery = battery_get_info();
         if (battery == nullptr) {
-            return ftxui::text("Battery information unavailable")
-                | ftxui::color(ftxui::Color::Red)
-                | ftxui::center;
+            return warning("Battery information unavailable");
         }
 
         auto left_panel = ftxui::vbox({
@@ -205,9 +201,18 @@ ftxui::Component battery_panel(void)
             ftxui::text("Energy Full"),
             ftxui::text("Energy Now")
         });
+        
+        auto capacity_color = ftxui::Color::Red;
+
+        if (battery->capacity >= 80) {
+            capacity_color = ftxui::Color::Green;
+        } else if (battery->capacity >= 20) {
+            capacity_color = ftxui::Color::Yellow;
+        }
 
         auto right_panel = ftxui::vbox({
-            ftxui::text(std::to_string(battery->capacity)           + "%"),
+            ftxui::text(std::to_string(battery->capacity)           + "%")
+                | ftxui::color(capacity_color),
             ftxui::text(STR_OR_UNK(battery->status)),
             ftxui::text(STR_OR_UNK(battery->capacity_level)),
             ftxui::text(STR_OR_UNK(battery->technology)),
@@ -224,26 +229,67 @@ ftxui::Component battery_panel(void)
 
         free_battery(battery);
 
-        return ftxui::hbox({
-            left_panel | ftxui::border | ftxui::flex,
-            right_panel | ftxui::border | ftxui::flex,
-        });
+        return make_panel(left_panel, right_panel);
     });
 
-    return make_window(battery_context, "BATTERY", 62, 11, 32, 17);
+    return make_window(battery_context, "BATTERY");
 }
 
-ftxui::Component get_dashboard(void)
+static
+ftxui::Component os_panel(void)
 {
-    auto window_container = ftxui::Container::Stacked({
-        cpu_panel(),
-        ram_panel(),
-        mainboard_panel(),
-        battery_panel(),
+    auto os_context = ftxui::Renderer([] {
+        OS *os = os_get_info();
+        if (os == nullptr) {
+            return warning("OS information unavailable.");
+        }
+
+        auto left_panel = ftxui::vbox({
+            ftxui::text("Name"),
+            ftxui::text("Version ID"),
+            ftxui::text("Build ID"),
+            ftxui::text("Release Type"),
+            ftxui::text("ID"),
+            ftxui::text("DE Version"),
+            ftxui::text("DE ID")
+        });
+
+        auto right_panel = ftxui::vbox({
+            ftxui::text(STR_OR_UNK(os->name)),
+            ftxui::text(STR_OR_UNK(os->version_id)),
+            ftxui::text(STR_OR_UNK(os->build_id)),
+            ftxui::text(STR_OR_UNK(os->release_type)),
+            ftxui::text(STR_OR_UNK(os->id)),
+            ftxui::text(STR_OR_UNK(os->de)),
+            ftxui::text(STR_OR_UNK(os->de_id))
+        });
+
+        free_os(os);
+
+        return make_panel(left_panel, right_panel);
     });
 
-    return ftxui::Container::Vertical({
-        window_container,
+    return make_window(os_context, "OPERATING SYSTEM");
+}
+
+ftxui::Component get_dashboard(const CPUSampler &sampler)
+{
+    auto left_column = ftxui::Container::Vertical({
+        cpu_panel(),
+        cpu_usage_panel(sampler),
+        mainboard_panel(),
+        os_panel()
     });
+
+    auto right_column = ftxui::Container::Vertical({
+        ram_panel(),
+        battery_panel()
+    });
+
+    return ftxui::Container::Horizontal({
+        left_column | ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 60),
+        gap,
+        right_column | ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 35),
+    }) | ftxui::center;
 }
 

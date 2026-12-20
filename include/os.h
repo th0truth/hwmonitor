@@ -1,5 +1,9 @@
 #pragma once
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 typedef struct {
     char *name;
     char *version_id;
@@ -13,3 +17,7 @@ typedef struct {
 OS *os_get_info(void);
 
 void free_os(OS *os);
+
+#ifdef __cplusplus
+}
+#endif
