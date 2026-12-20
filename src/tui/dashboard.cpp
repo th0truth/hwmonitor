@@ -11,6 +11,7 @@
 #include "battery.h"
 #include "mainboard.h"
 #include "ram.h"
+#include "os.h"
 
 #include "util.h"
 
@@ -19,7 +20,7 @@ ftxui::Component cpu_panel(void)
 {
     auto cpu_context = ftxui::Renderer([] {
         CPU* cpu = cpu_get_info();
-        if (cpu != nullptr) {
+        if (cpu == nullptr) {
             return warning("CPU information unavailable");
         }
 
@@ -203,6 +204,42 @@ ftxui::Component battery_panel(void)
     return make_window(battery_context, "BATTERY", 62, 11, 32, 17);
 }
 
+ftxui::Component os_panel(void)
+{
+    auto os_context = ftxui::Renderer([] {
+        OS *os = os_get_info();
+        if (os == nullptr) {
+            return warning("OS information unavailable.");
+        }
+
+        auto left_panel = ftxui::vbox({
+            ftxui::text("Name"),
+            ftxui::text("Version ID"),
+            ftxui::text("Build ID"),
+            ftxui::text("Release Type"),
+            ftxui::text("ID"),
+            ftxui::text("DE Varian"),
+            ftxui::text("DE ID")
+        });
+
+        auto right_panel = ftxui::vbox({
+            ftxui::text(STR_OR_UNK(os->name)),
+            ftxui::text(STR_OR_UNK(os->version_id)),
+            ftxui::text(STR_OR_UNK(os->build_id)),
+            ftxui::text(STR_OR_UNK(os->release_type)),
+            ftxui::text(STR_OR_UNK(os->id)),
+            ftxui::text(STR_OR_UNK(os->de)),
+            ftxui::text(STR_OR_UNK(os->de_id))
+        });
+
+        free_os(os);
+
+        return make_panel(left_panel, right_panel);
+    });
+
+    return make_window(os_context, "OPERATING SYSTEM", 0, 20, 60, 11);
+}
+
 ftxui::Component get_dashboard(void)
 {
     auto window_container = ftxui::Container::Stacked({
@@ -210,6 +247,7 @@ ftxui::Component get_dashboard(void)
         ram_panel(),
         mainboard_panel(),
         battery_panel(),
+       os_panel() 
     });
 
     return ftxui::Container::Vertical({
