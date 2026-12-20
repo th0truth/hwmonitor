@@ -43,3 +43,10 @@ ftxui::Element make_panel(
                     | ftxui::flex
     });
 }
+
+ftxui::Element warning(std::string text)
+{
+    return ftxui::text(text)
+            | ftxui::color(ftxui::Color::Red)
+            | ftxui::center;
+}

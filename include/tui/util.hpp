@@ -10,3 +10,5 @@ ftxui::Component make_window(
 ftxui::Element make_panel(
     ftxui::Element left_panel, ftxui::Element right_panel
 );
+
+ftxui::Element warning(std::string text);

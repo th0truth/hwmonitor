@@ -19,10 +19,8 @@ ftxui::Component cpu_panel(void)
 {
     auto cpu_context = ftxui::Renderer([] {
         CPU* cpu = cpu_get_info();
-        if (cpu == nullptr) {
-            return ftxui::text("CPU information unavailable")
-                | ftxui::color(ftxui::Color::Red)
-                | ftxui::center;
+        if (cpu != nullptr) {
+            return warning("CPU information unavailable");
         }
 
         auto left_panel = ftxui::vbox({
@@ -61,9 +59,7 @@ ftxui::Component ram_panel(void)
     auto ram_context = ftxui::Renderer([] {
         RAM *ram = ram_get_info();
         if (ram == nullptr) {
-            return ftxui::text("RAM information unavailable")
-                | ftxui::color(ftxui::Color::Red)
-                | ftxui::center;
+            return warning("RAM information unavailable");
         }
 
         char total_str[32];
@@ -118,9 +114,7 @@ ftxui::Component mainboard_panel(void)
     auto mainboard_context = ftxui::Renderer([] {
         MAINBOARD *mainboard = mainboard_get_info();
         if (mainboard == nullptr) {
-            return ftxui::text("Mainboard information unavailable")
-                | ftxui::color(ftxui::Color::Red)
-                | ftxui::center;
+            return warning("Mainboard information unavailable");
         }
 
         auto left_panel = ftxui::vbox({
@@ -157,9 +151,7 @@ ftxui::Component battery_panel(void)
     auto battery_context = ftxui::Renderer([] {
         BATTERY *battery = battery_get_info();
         if (battery == nullptr) {
-            return ftxui::text("Battery information unavailable")
-                | ftxui::color(ftxui::Color::Red)
-                | ftxui::center;
+            return warning("Battery information unavailable");
         }
 
         auto left_panel = ftxui::vbox({
