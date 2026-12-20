@@ -31,9 +31,29 @@ ftxui::Component make_window(
         .resize_top = false,
         .resize_down = false,
         .render = [](const ftxui::WindowRenderState &state) {
-            return ftxui::window(ftxui::text(state.title), state.inner)
-                | ftxui::clear_under;
+            return ftxui::dbox({
+                state.inner | ftxui::borderStyled(ftxui::ROUNDED, ftxui::Color::Cyan),
+                ftxui::vbox({
+                    ftxui::hbox({
+                        ftxui::emptyElement() | ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 1),
+                        ftxui::text(state.title) | ftxui::bold | ftxui::color(ftxui::Color::Cyan)
+                    }),
+                }),
+            }) | ftxui::clear_under;
         }
+    });
+}
+
+inline
+ftxui::Element make_panel( ftxui::Element left_panel, ftxui::Element right_panel)
+{
+    return ftxui::hbox({
+        left_panel  | ftxui::color(ftxui::Color::GrayLight)
+                    | ftxui::borderStyled(ftxui::ROUNDED, ftxui::Color::GrayLight)
+                    | ftxui::flex,
+        right_panel | ftxui::bold
+                    | ftxui::borderStyled(ftxui::ROUNDED, ftxui::Color::GrayLight)
+                    | ftxui::flex
     });
 }
 
@@ -72,10 +92,7 @@ ftxui::Component cpu_panel(void)
         
         free_cpu(cpu);
 
-        return ftxui::hbox({
-            left_panel | ftxui::border | ftxui::flex,
-            right_panel | ftxui::border | ftxui::flex,
-        });
+        return make_panel(left_panel, right_panel);
     });
 
     return make_window(cpu_context, "CPU", 0, 0, 60, 9);
@@ -132,10 +149,7 @@ ftxui::Component ram_panel(void)
 
         free_ram(ram);
 
-        return ftxui::hbox({
-            left_panel | ftxui::border | ftxui::flex,
-            right_panel | ftxui::border | ftxui::flex,
-        });
+        return make_panel(left_panel, right_panel);
     });
 
     return make_window(ram_context, "RAM", 62, 0, 32, 11);
@@ -174,10 +188,7 @@ ftxui::Component mainboard_panel(void)
 
         free_mainboard(mainboard);
 
-        return ftxui::hbox({
-            left_panel | ftxui::border | ftxui::flex,
-            right_panel | ftxui::border | ftxui::flex,
-        });
+        return make_panel(left_panel, right_panel);
     });
 
     return make_window(mainboard_context, "MAINBOARD", 0, 9, 60, 11);
@@ -228,10 +239,7 @@ ftxui::Component battery_panel(void)
 
         free_battery(battery);
 
-        return ftxui::hbox({
-            left_panel | ftxui::border | ftxui::flex,
-            right_panel | ftxui::border | ftxui::flex,
-        });
+        return make_panel(left_panel, right_panel);
     });
 
     return make_window(battery_context, "BATTERY", 62, 11, 32, 17);
