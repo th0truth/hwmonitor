@@ -15,6 +15,10 @@ Lightweight hardware discovery tool for GNU/Linux systems written in C.
 
 `hwmonitor` directly inspects Linux `/sys` and `/proc` kernel interfaces to extract hardware specifications without subprocess overhead from utilities like `lspci`, `dmidecode`, or `lshw`. It supports ANSI terminal formatting, structured JSON output, and AI-driven telemetry diagnostics powered by the Groq API.
 
+<p align="center">
+  <img src=".github/assets/tui.png" alt="hwmonitor TUI dashboard (demo data)" width="700">
+</p>
+
 ## Features
 
 - **Direct Kernel Querying**: Direct parsing of `sysfs` and `procfs` for minimal overhead and low latency.
