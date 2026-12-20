@@ -220,9 +220,18 @@ ftxui::Component battery_panel(void)
             ftxui::text("Energy Full"),
             ftxui::text("Energy Now")
         });
+        
+        auto capacity_color = ftxui::Color::Red;
+
+        if (battery->capacity >= 80) {
+            capacity_color = ftxui::Color::Green;
+        } else if (battery->capacity >= 20) {
+            capacity_color = ftxui::Color::Yellow;
+        }
 
         auto right_panel = ftxui::vbox({
-            ftxui::text(std::to_string(battery->capacity)           + "%"),
+            ftxui::text(std::to_string(battery->capacity)           + "%")
+                | ftxui::color(capacity_color),
             ftxui::text(STR_OR_UNK(battery->status)),
             ftxui::text(STR_OR_UNK(battery->capacity_level)),
             ftxui::text(STR_OR_UNK(battery->technology)),
