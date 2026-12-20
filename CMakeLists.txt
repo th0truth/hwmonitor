@@ -73,6 +73,7 @@ if(ENABLE_TUI)
         src/tui/hwmonitor_tui.cpp
         src/tui/dashboard.cpp
         src/tui/util.cpp
+        src/tui/sampler.cpp
     )
 
     target_include_directories(hwmonitor-tui PRIVATE

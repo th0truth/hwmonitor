@@ -1,3 +1,5 @@
+#include <algorithm>
+#include <cmath>
 #include <string>
 #include <format>
 #include "base.h"
@@ -5,6 +7,7 @@
 #include <ftxui/dom/table.hpp>
 
 #include "tui/dashboard.hpp"
+#include "tui/sampler.hpp"
 #include "tui/util.hpp"
 
 #include "cpu.h"
@@ -55,6 +58,42 @@ ftxui::Component cpu_panel(void)
 }
 
 static
+ftxui::Component cpu_usage_panel(const CPUSampler &sampler)
+{
+    auto context = ftxui::Renderer([&sampler] {
+        const auto values = sampler.history();
+        if (values.empty()) {
+            return ftxui::text("Collecting data...") | ftxui::center;
+        }
+        
+        const auto [min, max] = std::minmax_element(values.begin(), values.end());
+        const float scale = std::clamp(std::ceil(*max / 10.0f) * 10.0f, 10.0f, 100.0f);
+
+        auto plot = ftxui::graph([values, scale](int width, int height) {
+            std::vector<int> out(width, -1);
+            const int count = std::min<int>(width, values.size());
+
+            for (int i = 0; i < count; ++i) {
+                const float pct = values[values.size() - count + i];
+                out[width - count + i] = std::lround(pct / scale * height);
+            }
+
+            return out;
+        });
+
+        return ftxui::vbox({
+            plot | ftxui::color(ACCENT)
+                 | ftxui::size(ftxui::HEIGHT, ftxui::EQUAL, 10),
+            ftxui::text(std::format("Now {:.0f}%  Min {:.0f}%  Max {:.0f}%",
+                values.back(), *min, *max)),
+        });
+    });
+
+    return make_window(context, "CPU USAGE");
+}
+
+
+static
 ftxui::Component ram_panel(void)
 {
     auto ram_context = ftxui::Renderer([] {
@@ -69,8 +108,6 @@ ftxui::Component ram_panel(void)
         char available_str[32];
 
         char swap_total_str[32];
-        char swap_free_str[32];
-        char swap_used_str[32];
 
         format_size("GiB", ram->total * 1024ULL, total_str, sizeof(total_str));
         format_size("GiB", ram->free * 1024ULL, free_str, sizeof(free_str));
@@ -198,6 +235,7 @@ ftxui::Component battery_panel(void)
     return make_window(battery_context, "BATTERY");
 }
 
+static
 ftxui::Component os_panel(void)
 {
     auto os_context = ftxui::Renderer([] {
@@ -212,7 +250,7 @@ ftxui::Component os_panel(void)
             ftxui::text("Build ID"),
             ftxui::text("Release Type"),
             ftxui::text("ID"),
-            ftxui::text("DE Varian"),
+            ftxui::text("DE Version"),
             ftxui::text("DE ID")
         });
 
@@ -234,10 +272,11 @@ ftxui::Component os_panel(void)
     return make_window(os_context, "OPERATING SYSTEM");
 }
 
-ftxui::Component get_dashboard(void)
+ftxui::Component get_dashboard(const CPUSampler &sampler)
 {
     auto left_column = ftxui::Container::Vertical({
         cpu_panel(),
+        cpu_usage_panel(sampler),
         mainboard_panel(),
         os_panel()
     });
@@ -246,11 +285,11 @@ ftxui::Component get_dashboard(void)
         ram_panel(),
         battery_panel()
     });
-    
+
     return ftxui::Container::Horizontal({
-        left_column | ftxui::flex | ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 60),
+        left_column | ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 60),
         gap,
-        right_column | ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 35)
-    });
+        right_column | ftxui::size(ftxui::WIDTH, ftxui::EQUAL, 35),
+    }) | ftxui::center;
 }
 
