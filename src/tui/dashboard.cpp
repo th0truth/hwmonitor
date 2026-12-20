@@ -29,7 +29,11 @@ ftxui::Component make_window(
         .resize_left = false,
         .resize_right = false,
         .resize_top = false,
-        .resize_down = false
+        .resize_down = false,
+        .render = [](const ftxui::WindowRenderState &state) {
+            return ftxui::window(ftxui::text(state.title), state.inner)
+                | ftxui::clear_under;
+        }
     });
 }
 
