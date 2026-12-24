@@ -3,6 +3,39 @@
 #include "io.h"
 #include "network.h"
 
+static
+bool network_read_counter(const char *interface, const char *name, uint64_t *out)
+{
+    char *value = sysfs_read_attr_fmt("\n", "/sys/class/net/%s/statistics/%s", interface, name);
+    if (value == NULL) {
+        return false;
+    }
+
+    int n = sscanf(value, "%" SCNu64, out);
+    free(value);
+
+    return n == 1;
+}
+
+static
+void network_read_stats(const char *interface, NetworkStats *out)
+{
+    if (interface == NULL) {
+        return;
+    }
+
+    if (!network_read_counter(interface, "rx_bytes", &out->rx_bytes) ||
+        !network_read_counter(interface, "tx_bytes", &out->tx_bytes)) {
+        return;
+    }
+
+    char *state = sysfs_read_attr_fmt("\n", "/sys/class/net/%s/operstate", interface);
+    if (state != NULL) {
+        out->is_up = strcmp(state, "up") == 0;
+        free(state);
+    }
+}
+
 Network *network_get_info(const char *interface)
 {
     if (interface == NULL) {
@@ -15,10 +48,11 @@ Network *network_get_info(const char *interface)
     }
 
     net->interface = strdup(interface);
+    network_read_stats(interface, &net->stats);
 
+    /* Some interfaces might not have a 'device' link (e.g., loopback, virtual) */
     char *uevent = sysfs_read_attr_fmt("=", "/sys/class/net/%s/device/uevent", interface);
     if (uevent == NULL) {
-        /* Some interfaces might not have a 'device' link (e.g., loopback, virtual) */
         return net;
     }
 

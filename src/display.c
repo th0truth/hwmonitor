@@ -82,6 +82,16 @@ void display_networks(Network **networks, int count)
             print_field("PCI Subsys ID", "%s", networks[i]->pci_subsys_id);
         }
 
+        char rx_str[32];
+        char tx_str[32];
+
+        format_size("MiB", networks[i]->stats.rx_bytes, rx_str, sizeof(rx_str));
+        format_size("MiB", networks[i]->stats.tx_bytes, tx_str, sizeof(tx_str));
+
+        print_field("Up",       "%s", networks[i]->stats.is_up ? "Yes" : "No");
+        print_field("Received", "%s", rx_str);
+        print_field("Sent",     "%s", tx_str);
+
         print_footer();
     }
 }
