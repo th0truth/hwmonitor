@@ -191,6 +191,10 @@ void display_gpus(GPU **gpus, int count)
             print_field("Power", "%.1f W", gpus[i]->stats.power_w);
         }
 
+        if (gpus[i]->stats.clock_mhz >= 0) {
+            print_field("Core Clock", "%d MHz", gpus[i]->stats.clock_mhz);
+        }
+
         if (gpus[i]->vbios != NULL && gpus[i]->vbios[0] != '\0') {
             print_field("VBIOS", "%s", gpus[i]->vbios);
         }

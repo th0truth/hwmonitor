@@ -18,12 +18,15 @@ bool nvml_open(void)
     nvml.get_memory  = (memory_fn)dlsym(nvml.lib, "nvmlDeviceGetMemoryInfo");
     nvml.get_temp   = (temp_fn)dlsym(nvml.lib, "nvmlDeviceGetTemperature");
     nvml.get_power  = (power_fn)dlsym(nvml.lib, "nvmlDeviceGetPowerUsage");
+    nvml.get_clock  = (clock_fn)dlsym(nvml.lib, "nvmlDeviceGetClockInfo");
 
     if (!init ||
         !nvml.shutdown ||
         !nvml.get_handle ||
         !nvml.get_memory ||
         !nvml.get_temp ||
+        !nvml.get_power ||
+        !nvml.get_clock ||
         init() != 0) {
         dlclose(nvml.lib);
         memset(&nvml, 0, sizeof(nvml));
@@ -79,6 +82,10 @@ void nvidia_parse_specs(GPU *gpu)
 
     if (nvml.get_power != NULL && nvml.get_power(dev, &value) == 0) {
         gpu->stats.power_w = value / 1000.0f;
+    }
+
+    if (nvml.get_clock != NULL && nvml.get_clock(dev, 0, &value) == 0) {
+        gpu->stats.clock_mhz = value;
     }
 }
 

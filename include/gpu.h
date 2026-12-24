@@ -41,6 +41,7 @@ static struct {
     memory_fn   get_memory;
     temp_fn     get_temp;
     power_fn    get_power;
+    clock_fn    get_clock;
 } nvml;
 
 typedef struct {
