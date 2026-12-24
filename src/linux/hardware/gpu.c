@@ -2,6 +2,45 @@
 #include "file.h"
 #include "io.h"
 #include "gpu.h"
+#include <dlfcn.h>
+
+static
+bool nvidia_parse_vram(GPU *gpu)
+{
+    void *lib = dlopen("libnvidia-ml.so.1", RTLD_LAZY);
+    if (lib == NULL) {
+        return false;
+    }
+
+    init_fn         init        = (init_fn)dlsym(lib, "nvmlInit_v2");
+    shutdown_fn     shutdown    = (shutdown_fn)(dlsym(lib, "nvmlShutdown"));
+    handle_fn       get_handle  = (handle_fn)dlsym(lib, "nvmlDeviceGetHandleByPciBusId_v2");
+    memory_fn       get_memory  = (memory_fn)dlsym(lib, "nvmlDeviceGetMemoryInfo");
+
+    if (!init || !shutdown || !get_handle || !get_memory || init() != 0) {
+        dlclose(lib);
+        return false;
+    }
+
+    nvmlDevice_t dev;
+    nvmlMemory_t mem;
+
+    int ret = get_handle(gpu->pci_slot_name, &dev);
+    
+    if (ret == 0) {
+        ret = get_memory(dev, &mem);
+    }
+
+    if (ret == 0) {
+        gpu->vram_total = mem.total;
+        gpu->vram_used = mem.used;
+    }
+
+    shutdown();
+    dlclose(lib);
+
+    return ret == 0 ? true : false;
+}
 
 static
 void gpu_handle_nvidia(GPU *gpu)
@@ -24,6 +63,9 @@ void gpu_handle_nvidia(GPU *gpu)
         gpu->kernel_version = str_find_value(k_version, "NVRM version", "\n");
         free(k_version);
     }
+
+    /** Retrieve VRAM from a NVML **/
+    (void)nvidia_parse_vram(gpu);
 }
 
 static
