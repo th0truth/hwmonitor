@@ -1,5 +1,6 @@
 #pragma once
 
+#include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -27,6 +28,9 @@ typedef struct {
 
 Network *network_get_info(const char *interface);
 Network **network_get_all(int *count);
+bool network_read_stats(const char *interface, NetworkStats *out);
+bool network_read_ipv4(const char *interface, char *buffer, size_t buf_size);
+bool network_is_wireless(const char *interface);
 
 void free_network(Network *net);
 void free_networks(Network **networks, int count);

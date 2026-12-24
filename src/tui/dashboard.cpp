@@ -336,6 +336,80 @@ ftxui::Component gpu_panel(const GPUSampler &sampler)
 }
 
 static
+std::string format_rate(double rate)
+{
+    if (rate < 0.0) {
+        return "--";
+    }
+
+    const char *unit = "B";
+    if (rate >= 1024.0 * 1024.0) {
+        unit = "MiB";
+    } else if (rate >= 1024.0) {
+        unit = "KiB";
+    }
+
+    char buffer[32];
+    format_size(unit, static_cast<uint64_t>(rate), buffer, sizeof(buffer));
+
+    return std::string(buffer) + "/s";
+}
+
+static
+ftxui::Element network_card(const NetworkSnapshot &net)
+{
+    ftxui::Elements rows;
+
+    rows.push_back(ftxui::hbox({
+        ftxui::text(net.name) | ftxui::bold,
+        ftxui::filler(),
+        ftxui::text(net.driver) | ftxui::color(ftxui::Color::GrayLight),
+    }));
+
+    rows.push_back(ftxui::hbox({
+        net.is_up
+            ? ftxui::text("● up")   | ftxui::color(ftxui::Color::Green)
+            : ftxui::text("● down") | ftxui::color(ftxui::Color::GrayLight),
+        ftxui::text(net.is_wireless ? "  Wi-Fi" : ""),
+        ftxui::filler(),
+        ftxui::text(net.ipv4),
+    }));
+
+    if (net.is_up) {
+        rows.push_back(ftxui::hbox({
+            ftxui::text("↓ " + format_rate(net.rx_rate)),
+            ftxui::filler(),
+            ftxui::text("↑ " + format_rate(net.tx_rate)),
+        }));
+    }
+
+    return ftxui::vbox(rows);
+}
+
+static
+ftxui::Component network_panel(const NetworkSampler &sampler)
+{
+    auto context = ftxui::Renderer([&sampler] {
+        ftxui::Elements cards;
+
+        for (const auto &net : sampler.latest()) {
+            if (!cards.empty()) {
+                cards.push_back(ftxui::separator());
+            }
+            cards.push_back(network_card(net));
+        }
+
+        if (cards.empty()) {
+            return ftxui::text("No network interfaces") | ftxui::dim;
+        }
+
+        return ftxui::vbox(cards);
+    });
+
+    return make_window(context, "NETWORK");
+}
+
+static
 ftxui::Component os_panel(void)
 {
     auto context = ftxui::Renderer([] {
@@ -372,7 +446,8 @@ ftxui::Component os_panel(void)
     return make_window(context, "OPERATING SYSTEM");
 }
 
-ftxui::Component get_dashboard(const CPUSampler &cpu_sampler, const GPUSampler &gpu_sampler)
+ftxui::Component get_dashboard(const CPUSampler &cpu_sampler, const GPUSampler &gpu_sampler,
+                               const NetworkSampler &network_sampler)
 {
     auto left_column = ftxui::Container::Vertical({
         cpu_panel(),
@@ -384,7 +459,8 @@ ftxui::Component get_dashboard(const CPUSampler &cpu_sampler, const GPUSampler &
     auto right_column = ftxui::Container::Vertical({
         ram_panel(),
         battery_panel(),
-        gpu_panel(gpu_sampler)
+        gpu_panel(gpu_sampler),
+        network_panel(network_sampler)
     });
 
     return ftxui::Container::Horizontal({

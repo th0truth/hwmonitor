@@ -1,5 +1,7 @@
 #include "tui/sampler.hpp"
 
+#include <netinet/in.h>
+
 void CPUSampler::sample(void)
 {
     CPUTimes curr{};
@@ -66,4 +68,77 @@ std::vector<GPUSnapshot> GPUSampler::latest() const
 {
     std::lock_guard lock(mutex_);
     return gpus_;
+}
+
+NetworkSampler::NetworkSampler()
+{
+    int count = 0;
+    Network **networks = network_get_all(&count);
+
+    for (int i = 0; networks != nullptr && i < count; ++i) {
+        /* Virtual interfaces (loopback, bridges) have no device driver */
+        if (networks[i]->interface == nullptr || networks[i]->driver == nullptr) {
+            continue;
+        }
+
+        Entry entry;
+        entry.snapshot.name   = networks[i]->interface;
+        entry.snapshot.driver = networks[i]->driver;
+        entry.snapshot.is_wireless = network_is_wireless(networks[i]->interface);
+        entries_.push_back(std::move(entry));
+    }
+
+    free_networks(networks, count);
+}
+
+void NetworkSampler::sample(void)
+{
+    for (auto &entry : entries_) {
+        NetworkStats curr{};
+        const bool ok = network_read_stats(entry.snapshot.name.c_str(), &curr);
+        const auto now = std::chrono::steady_clock::now();
+
+        /* Read every time, since the address can change while running */
+        char ipv4[INET_ADDRSTRLEN] = "";
+        network_read_ipv4(entry.snapshot.name.c_str(), ipv4, sizeof(ipv4));
+
+        double rx_rate = -1.0;
+        double tx_rate = -1.0;
+
+        /* Counters go backwards when the interface is reset, so skip that sample */
+        if (ok && entry.have_prev &&
+            curr.rx_bytes >= entry.prev.rx_bytes &&
+            curr.tx_bytes >= entry.prev.tx_bytes) {
+            const double seconds = std::chrono::duration<double>(now - entry.prev_time).count();
+            if (seconds > 0.0) {
+                rx_rate = (curr.rx_bytes - entry.prev.rx_bytes) / seconds;
+                tx_rate = (curr.tx_bytes - entry.prev.tx_bytes) / seconds;
+            }
+        }
+
+        {
+            std::lock_guard lock(mutex_);
+            entry.snapshot.ipv4    = ipv4;
+            entry.snapshot.is_up   = ok && curr.is_up;
+            entry.snapshot.rx_rate = rx_rate;
+            entry.snapshot.tx_rate = tx_rate;
+        }
+
+        entry.prev = curr;
+        entry.prev_time = now;
+        entry.have_prev = ok;
+    }
+}
+
+std::vector<NetworkSnapshot> NetworkSampler::latest() const
+{
+    std::lock_guard lock(mutex_);
+
+    std::vector<NetworkSnapshot> snapshots;
+    snapshots.reserve(entries_.size());
+    for (const auto &entry : entries_) {
+        snapshots.push_back(entry.snapshot);
+    }
+
+    return snapshots;
 }
