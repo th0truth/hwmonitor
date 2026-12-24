@@ -183,6 +183,10 @@ void display_gpus(GPU **gpus, int count)
             print_field("VRAM Used",    "%s", vram_used_str);
         }
 
+        if (gpus[i]->stats.temp_c >= 0) {
+            print_field("Temp", "%d °C", gpus[i]->stats.temp_c);
+        }
+
         if (gpus[i]->vbios != NULL && gpus[i]->vbios[0] != '\0') {
             print_field("VBIOS", "%s", gpus[i]->vbios);
         }

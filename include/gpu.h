@@ -43,6 +43,13 @@ static struct {
 } nvml;
 
 typedef struct {
+    int load_pct;
+    int temp_c;
+    int clock_mhz;
+    float power_w;
+} GPUStats;
+
+typedef struct {
     char *model;
     char *irq;
     char *uuid;
@@ -58,16 +65,10 @@ typedef struct {
     char *pci_id;
     char *pci_subsys;
     char *pci_slot_name;
+    GPUStats stats;
     uint64_t vram_total;
     uint64_t vram_used;
 } GPU;
-
-typedef struct {
-    int load_pct;
-    int temp_c;
-    int clock_mhz;
-    float power_w;
-} GPUStats;
 
 GPU **gpu_get_all(int *count);
 

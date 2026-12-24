@@ -47,16 +47,28 @@ void nvidia_parse_vram(GPU *gpu)
         return;
     }
 
-    int ret = nvml.get_handle(gpu->pci_slot_name, &dev);
+    if (nvml.get_handle(gpu->pci_slot_name, &dev) != 0 ||
+        nvml.get_memory(dev, &mem) != 0) {
+        return;
+    }
     
-    if (ret == 0) {
-        ret = nvml.get_memory(dev, &mem);
+    gpu->vram_total = mem.total;
+    gpu->vram_used = mem.used;
+}
+
+static
+void nvidia_parse_specs(GPU *gpu)
+{
+    nvmlDevice_t dev;
+    unsigned int value;
+
+    if (nvml.lib == NULL ||
+        nvml.get_handle(gpu->pci_slot_name, &dev) != 0 ||
+        nvml.get_temp(dev, 0, &value) != 0) {
+        return;
     }
 
-    if (ret == 0) {
-        gpu->vram_total = mem.total;
-        gpu->vram_used = mem.used;
-    }
+    gpu->stats.temp_c = value;
 }
 
 static
@@ -81,8 +93,9 @@ void gpu_handle_nvidia(GPU *gpu)
         free(k_version);
     }
 
-    /** Retrieve VRAM from a NVML **/
-    (void)nvidia_parse_vram(gpu);
+    /** Retrieve NVIDIA metrics from a NVML **/
+    nvidia_parse_vram(gpu);
+    nvidia_parse_specs(gpu);
 }
 
 static
@@ -99,7 +112,9 @@ GPU *gpu_parse_sysfs(const char *card_name)
         free(vendor);
         return NULL;
     }
+    
     gpu->vendor = vendor;
+    gpu->stats.temp_c = -1;
 
     /* Basic PCI identifiers */
     gpu->device_id     = sysfs_read_attr_fmt("\n", "/sys/class/drm/%s/device/device", card_name);
