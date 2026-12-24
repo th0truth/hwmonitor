@@ -17,6 +17,7 @@ int main(void)
     std::jthread timer([&screen, &cpu_sampler, &gpu_sampler](std::stop_token stop) {
         while (!stop.stop_requested()) {
             cpu_sampler.sample();
+            gpu_sampler.sample();
             screen.PostEvent(ftxui::Event::Custom);
             std::this_thread::sleep_for(std::chrono::seconds(1));
         }

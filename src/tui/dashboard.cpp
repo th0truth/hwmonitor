@@ -237,13 +237,96 @@ ftxui::Component battery_panel(void)
 }
 
 static
+std::string gpu_name(const GPU* gpu)
+{
+    if (gpu->model) {
+        return gpu->model;
+    }
+
+    const std::string vendor = gpu->vendor ? gpu->vendor : "";
+    if (vendor == PCI_VENDOR_INTEL) {
+        return "Intel GPU";
+    }
+
+    if (vendor == PCI_VENDOR_AMD) {
+        return "AMD GPU";
+    }
+
+    return "Unkown GPU";
+}
+
+static
+std::string gpu_short_name(std::string name)
+{
+    for (const std::string word : {"NVIDIA ", "GeForce "}) {
+        if (const auto pos = name.find(word); pos != std::string::npos) {
+            name.erase(pos, word.size());
+        }
+    }
+
+    return name;
+}
+
+static
+ftxui::Element gpu_card(const GPUSnapshot &gpu)
+{
+    ftxui::Elements rows;
+    ftxui::Elements values;
+
+
+    rows.push_back(ftxui::hbox({
+        ftxui::text(gpu_short_name(gpu.name)) | ftxui::bold,
+        ftxui::filler(),
+        ftxui::text(gpu.driver) | ftxui::color(ftxui::Color::GrayLight),
+    }));
+
+    if (gpu.stats.load_pct >= 0) {
+        rows.push_back(ftxui::hbox({
+            ftxui::text("Load "),
+            ftxui::gauge(gpu.stats.load_pct / 100.0f) | ftxui::flex | ftxui::color(ACCENT),
+            ftxui::text(std::format(" {:3}%", gpu.stats.load_pct)),
+        }));
+    }
+
+    if (gpu.stats.temp_c >= 0) {
+        values.push_back(ftxui::text(std::format("{} °C", gpu.stats.temp_c)));
+    }
+
+    if (gpu.stats.power_w >= 0) {
+        values.push_back(ftxui::text(std::format("{:.1f} W", gpu.stats.power_w)));
+    }
+
+    if (gpu.stats.clock_mhz >= 0) {
+        values.push_back(ftxui::text(std::format("{} MHz", gpu.stats.clock_mhz)));
+    }
+
+    if (values.empty()) {
+        rows.push_back(ftxui::text("No live metrics") | ftxui::dim);
+    } else {
+        ftxui::Elements line;
+        for (auto &value : values) {
+            if (!line.empty()) {
+                line.push_back(ftxui::filler());
+            }
+            line.push_back(value);
+        }
+        rows.push_back(ftxui::hbox(line));
+    }
+
+    return ftxui::vbox(rows);
+}
+
+static
 ftxui::Component gpu_panel(const GPUSampler &sampler)
 {
     auto gpu_context = ftxui::Renderer([&sampler] {
         ftxui::Elements cards;
 
         for (const auto &gpu : sampler.latest()) {
-            cards.push_back(ftxui::text(gpu.name));
+            if (!cards.empty()) {
+                cards.push_back(ftxui::separator());
+            }
+            cards.push_back(gpu_card(gpu));
         }
 
         return ftxui::vbox(cards);
