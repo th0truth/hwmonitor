@@ -17,6 +17,7 @@ bool nvml_open(void)
     nvml.get_handle = (handle_fn)dlsym(nvml.lib, "nvmlDeviceGetHandleByPciBusId_v2");
     nvml.get_memory  = (memory_fn)dlsym(nvml.lib, "nvmlDeviceGetMemoryInfo");
     nvml.get_temp   = (temp_fn)dlsym(nvml.lib, "nvmlDeviceGetTemperature");
+    nvml.get_util   = (util_fn)dlsym(nvml.lib, "nvmlDeviceGetUtilizationRates");
     nvml.get_power  = (power_fn)dlsym(nvml.lib, "nvmlDeviceGetPowerUsage");
     nvml.get_clock  = (clock_fn)dlsym(nvml.lib, "nvmlDeviceGetClockInfo");
 
@@ -69,6 +70,7 @@ static
 void nvidia_parse_specs(GPU *gpu)
 {
     nvmlDevice_t dev;
+    nvmlUtilization_t util;
     unsigned int value;
 
     if (nvml.lib == NULL ||
@@ -78,6 +80,10 @@ void nvidia_parse_specs(GPU *gpu)
 
     if (nvml.get_temp(dev, 0, &value) == 0) {
         gpu->stats.temp_c = value;
+    }
+
+    if (nvml.get_util != NULL && nvml.get_util(dev, &util) == 0) {
+        gpu->stats.load_pct = util.load;
     }
 
     if (nvml.get_power != NULL && nvml.get_power(dev, &value) == 0) {
@@ -133,8 +139,8 @@ GPU *gpu_parse_sysfs(const char *card_name)
 
     gpu->vendor = vendor;
     gpu->stats.temp_c = -1;
-    gpu->stats.power_w   = -1.0f;
     gpu->stats.load_pct  = -1;
+    gpu->stats.power_w   = -1.0f;
     gpu->stats.clock_mhz = -1;
 
     /* Basic PCI identifiers */

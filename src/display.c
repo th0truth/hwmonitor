@@ -187,6 +187,10 @@ void display_gpus(GPU **gpus, int count)
             print_field("Temp", "%d °C", gpus[i]->stats.temp_c);
         }
 
+        if (gpus[i]->stats.load_pct >= 0) {
+            print_field("Load", "%d%%", gpus[i]->stats.load_pct);
+        }
+
         if (gpus[i]->stats.power_w >= 0) {
             print_field("Power", "%.1f W", gpus[i]->stats.power_w);
         }

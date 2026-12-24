@@ -20,8 +20,8 @@ typedef struct {
 } nvmlMemory_t;
 
 typedef struct {
-    uint64_t load;
-    uint64_t memory;
+    unsigned int load;
+    unsigned int memory;
 } nvmlUtilization_t;
 
 typedef int (*init_fn)(void);
@@ -40,6 +40,7 @@ static struct {
     handle_fn   get_handle;
     memory_fn   get_memory;
     temp_fn     get_temp;
+    util_fn     get_util;
     power_fn    get_power;
     clock_fn    get_clock;
 } nvml;
