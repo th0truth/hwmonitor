@@ -18,7 +18,12 @@ bool nvml_open(void)
     nvml.get_memory  = (memory_fn)dlsym(nvml.lib, "nvmlDeviceGetMemoryInfo");
     nvml.get_temp   = (temp_fn)dlsym(nvml.lib, "nvmlDeviceGetTemperature");
 
-    if (!init || !nvml.shutdown || !nvml.get_handle || !nvml.get_memory || !nvml.get_temp || init() != 0) {
+    if (!init ||
+        !nvml.shutdown ||
+        !nvml.get_handle ||
+        !nvml.get_memory ||
+        !nvml.get_temp ||
+        init() != 0) {
         dlclose(nvml.lib);
         memset(&nvml, 0, sizeof(nvml));
         return false;
@@ -112,7 +117,7 @@ GPU *gpu_parse_sysfs(const char *card_name)
         free(vendor);
         return NULL;
     }
-    
+
     gpu->vendor = vendor;
     gpu->stats.temp_c = -1;
 
