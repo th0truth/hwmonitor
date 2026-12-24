@@ -172,6 +172,17 @@ void display_gpus(GPU **gpus, int count)
         print_field("Bus Type", "%s", STR_OR_UNK(gpus[i]->bus_type));
         print_field("Driver",   "%s", STR_OR_UNK(gpus[i]->driver));
 
+        if (gpus[i]->vram_total > 0) {
+            char vram_total_str[32];
+            char vram_used_str[32];
+
+            format_size("GiB", gpus[i]->vram_total, vram_total_str, sizeof(vram_total_str));
+            format_size("GiB", gpus[i]->vram_used, vram_used_str, sizeof(vram_used_str));
+
+            print_field("VRAM Total",   "%s", vram_total_str);
+            print_field("VRAM Used",    "%s", vram_used_str);
+        }
+
         if (gpus[i]->vbios != NULL && gpus[i]->vbios[0] != '\0') {
             print_field("VBIOS", "%s", gpus[i]->vbios);
         }
