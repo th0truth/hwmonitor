@@ -19,10 +19,38 @@ typedef struct {
     uint64_t used;    
 } nvmlMemory_t;
 
+typedef struct {
+    unsigned int load;
+    unsigned int memory;
+} nvmlUtilization_t;
+
 typedef int (*init_fn)(void);
 typedef int (*shutdown_fn)(void);
 typedef int (*handle_fn)(const char *bus_id, nvmlDevice_t *dev);
 typedef int (*memory_fn)(nvmlDevice_t dev, nvmlMemory_t *mem);
+typedef int (*temp_fn)(nvmlDevice_t dev, int sensor, unsigned int *celsius);
+
+typedef int (*util_fn)(nvmlDevice_t dev, nvmlUtilization_t *util);
+typedef int (*power_fn)(nvmlDevice_t dev, unsigned int *mw);
+typedef int (*clock_fn)(nvmlDevice_t dev, int type, unsigned int *mhz);
+
+static struct {
+    void       *lib;
+    shutdown_fn shutdown;
+    handle_fn   get_handle;
+    memory_fn   get_memory;
+    temp_fn     get_temp;
+    util_fn     get_util;
+    power_fn    get_power;
+    clock_fn    get_clock;
+} nvml;
+
+typedef struct {
+    int load_pct;
+    int temp_c;
+    int clock_mhz;
+    float power_w;
+} GPUStats;
 
 typedef struct {
     char *model;
@@ -40,6 +68,7 @@ typedef struct {
     char *pci_id;
     char *pci_subsys;
     char *pci_slot_name;
+    GPUStats stats;
     uint64_t vram_total;
     uint64_t vram_used;
 } GPU;

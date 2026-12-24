@@ -183,6 +183,22 @@ void display_gpus(GPU **gpus, int count)
             print_field("VRAM Used",    "%s", vram_used_str);
         }
 
+        if (gpus[i]->stats.temp_c >= 0) {
+            print_field("Temp", "%d °C", gpus[i]->stats.temp_c);
+        }
+
+        if (gpus[i]->stats.load_pct >= 0) {
+            print_field("Load", "%d%%", gpus[i]->stats.load_pct);
+        }
+
+        if (gpus[i]->stats.power_w >= 0) {
+            print_field("Power", "%.1f W", gpus[i]->stats.power_w);
+        }
+
+        if (gpus[i]->stats.clock_mhz >= 0) {
+            print_field("Core Clock", "%d MHz", gpus[i]->stats.clock_mhz);
+        }
+
         if (gpus[i]->vbios != NULL && gpus[i]->vbios[0] != '\0') {
             print_field("VBIOS", "%s", gpus[i]->vbios);
         }
