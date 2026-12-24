@@ -22,7 +22,7 @@
 static
 ftxui::Component cpu_panel(void)
 {
-    auto cpu_context = ftxui::Renderer([] {
+    auto context = ftxui::Renderer([] {
         CPU* cpu = cpu_get_info();
         if (cpu == nullptr) {
             return warning("CPU information unavailable");
@@ -55,7 +55,7 @@ ftxui::Component cpu_panel(void)
         return make_panel(left_panel, right_panel);
     });
 
-    return make_window(cpu_context, "CPU");
+    return make_window(context, "CPU");
 }
 
 static
@@ -97,7 +97,7 @@ ftxui::Component cpu_usage_panel(const CPUSampler &sampler)
 static
 ftxui::Component ram_panel(void)
 {
-    auto ram_context = ftxui::Renderer([] {
+    auto context = ftxui::Renderer([] {
         RAM *ram = ram_get_info();
         if (ram == nullptr) {
             return warning("RAM information unavailable");
@@ -138,13 +138,13 @@ ftxui::Component ram_panel(void)
         return make_panel(left_panel, right_panel);
     });
 
-    return make_window(ram_context, "RAM");
+    return make_window(context, "RAM");
 }
 
 static
 ftxui::Component mainboard_panel(void)
 {
-    auto mainboard_context = ftxui::Renderer([] {
+    auto context = ftxui::Renderer([] {
         MAINBOARD *mainboard = mainboard_get_info();
         if (mainboard == nullptr) {
             return warning("Mainboard information unavailable");
@@ -175,13 +175,13 @@ ftxui::Component mainboard_panel(void)
         return make_panel(left_panel, right_panel);
     });
 
-    return make_window(mainboard_context, "MAINBOARD");
+    return make_window(context, "MAINBOARD");
 }
 
 static
 ftxui::Component battery_panel(void)
 {
-    auto battery_context = ftxui::Renderer([] {
+    auto context = ftxui::Renderer([] {
         BATTERY *battery = battery_get_info();
         if (battery == nullptr) {
             return warning("Battery information unavailable");
@@ -233,7 +233,7 @@ ftxui::Component battery_panel(void)
         return make_panel(left_panel, right_panel);
     });
 
-    return make_window(battery_context, "BATTERY");
+    return make_window(context, "BATTERY");
 }
 
 static
@@ -252,7 +252,7 @@ std::string gpu_name(const GPU* gpu)
         return "AMD GPU";
     }
 
-    return "Unkown GPU";
+    return "Unknown GPU";
 }
 
 static
@@ -319,7 +319,7 @@ ftxui::Element gpu_card(const GPUSnapshot &gpu)
 static
 ftxui::Component gpu_panel(const GPUSampler &sampler)
 {
-    auto gpu_context = ftxui::Renderer([&sampler] {
+    auto context = ftxui::Renderer([&sampler] {
         ftxui::Elements cards;
 
         for (const auto &gpu : sampler.latest()) {
@@ -332,13 +332,13 @@ ftxui::Component gpu_panel(const GPUSampler &sampler)
         return ftxui::vbox(cards);
     });
 
-    return make_window(gpu_context, "GPU");
+    return make_window(context, "GPU");
 }
 
 static
 ftxui::Component os_panel(void)
 {
-    auto os_context = ftxui::Renderer([] {
+    auto context = ftxui::Renderer([] {
         OS *os = os_get_info();
         if (os == nullptr) {
             return warning("OS information unavailable.");
@@ -369,7 +369,7 @@ ftxui::Component os_panel(void)
         return make_panel(left_panel, right_panel);
     });
 
-    return make_window(os_context, "OPERATING SYSTEM");
+    return make_window(context, "OPERATING SYSTEM");
 }
 
 ftxui::Component get_dashboard(const CPUSampler &cpu_sampler, const GPUSampler &gpu_sampler)
