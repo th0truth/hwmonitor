@@ -4,7 +4,6 @@
 #include "gpu.h"
 #include <dlfcn.h>
 
-static 
 bool nvml_open(void)
 {
     nvml.lib = dlopen("libnvidia-ml.so.1", RTLD_LAZY);
@@ -37,7 +36,6 @@ bool nvml_open(void)
     return true;
 }
 
-static
 void nvml_close(void)
 {
     if (nvml.lib != NULL) {
@@ -66,32 +64,36 @@ void nvidia_parse_vram(GPU *gpu)
     gpu->vram_used = mem.used;
 }
 
-static
-void nvidia_parse_specs(GPU *gpu)
+void nvidia_read_stats(const char *pci_slot, GPUStats *stats)
 {
     nvmlDevice_t dev;
     nvmlUtilization_t util;
     unsigned int value;
 
+    stats->load_pct  = -1;
+    stats->temp_c    = -1;
+    stats->clock_mhz = -1;
+    stats->power_w   = -1.0f;
+
     if (nvml.lib == NULL ||
-        nvml.get_handle(gpu->pci_slot_name, &dev) != 0) {
+        nvml.get_handle(pci_slot, &dev) != 0) {
         return;
     }
 
     if (nvml.get_temp(dev, 0, &value) == 0) {
-        gpu->stats.temp_c = value;
+        stats->temp_c = value;
     }
 
     if (nvml.get_util != NULL && nvml.get_util(dev, &util) == 0) {
-        gpu->stats.load_pct = util.load;
+        stats->load_pct = util.load;
     }
 
     if (nvml.get_power != NULL && nvml.get_power(dev, &value) == 0) {
-        gpu->stats.power_w = value / 1000.0f;
+        stats->power_w = value / 1000.0f;
     }
 
     if (nvml.get_clock != NULL && nvml.get_clock(dev, 0, &value) == 0) {
-        gpu->stats.clock_mhz = value;
+        stats->clock_mhz = value;
     }
 }
 
@@ -119,7 +121,7 @@ void gpu_handle_nvidia(GPU *gpu)
 
     /** Retrieve NVIDIA metrics from a NVML **/
     nvidia_parse_vram(gpu);
-    nvidia_parse_specs(gpu);
+    nvidia_read_stats(gpu->pci_slot_name, &gpu->stats);
 }
 
 static

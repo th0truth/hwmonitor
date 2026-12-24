@@ -75,6 +75,10 @@ typedef struct {
 
 GPU **gpu_get_all(int *count);
 
+bool nvml_open(void);
+void nvml_close(void);
+void nvidia_read_stats(const char *pci_slot, GPUStats *stats);
+
 void free_gpu(GPU *gpu);
 void free_gpus(GPU **gpus, int count);
 
