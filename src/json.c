@@ -146,6 +146,27 @@ cJSON *gpu_to_json_obj(const GPU *gpu)
     cJSON_AddStringToObject(obj, "kernel_version", STR_OR_UNK(gpu->kernel_version));
     cJSON_AddStringToObject(obj, "uuid", STR_OR_UNK(gpu->uuid));
 
+    if (gpu->vram_total > 0) {
+        cJSON_AddNumberToObject(obj, "vram_total_bytes", gpu->vram_total);
+        cJSON_AddNumberToObject(obj, "vram_used_bytes", gpu->vram_used);
+    }
+
+    if (gpu->stats.temp_c >= 0) {
+        cJSON_AddNumberToObject(obj, "temp_c", gpu->stats.temp_c);
+    }
+
+    if (gpu->stats.load_pct >= 0) {
+        cJSON_AddNumberToObject(obj, "load_percent", gpu->stats.load_pct);
+    }
+
+    if (gpu->stats.power_w >= 0) {
+        cJSON_AddNumberToObject(obj, "power_w", gpu->stats.power_w);
+    }
+
+    if (gpu->stats.clock_mhz >= 0) {
+        cJSON_AddNumberToObject(obj, "core_clock_mhz", gpu->stats.clock_mhz);
+    }
+
     return obj;
 }
 
