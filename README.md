@@ -74,6 +74,7 @@ ctest --test-dir build --output-on-failure
 hwmonitor [options]
 
 Options:
+  -h, --help              Show usage information
   -a, --all               Show all hardware information (default)
   -b, --battery           Show battery status and health
   -c, --cpu               Show CPU topology and frequency
@@ -83,12 +84,11 @@ Options:
   -O, --os                Show operating system and desktop environment
   -r, --ram               Show RAM, cache, and swap statistics
   -s, --storage           Show storage drives and block devices
+  -A, --ai <prompt>       Analyze hardware telemetry using Groq AI
   -S, --serial <port>     Transmit telemetry over serial port
+  -w, --watch             Live refresh every second
   -j, --json              Output in JSON format
   -o, --output <file>     Save JSON output to specified file
-  -w, --watch             Live refresh every second
-  -A, --ai <prompt>       Analyze hardware telemetry using Groq AI
-  -h, --help              Show usage information
 ```
 
 ## Examples

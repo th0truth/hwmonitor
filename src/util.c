@@ -251,19 +251,19 @@ void print_usage(const char *prog_name)
 {
     printf("Usage: %s [options]\n", prog_name);
     printf("Options:\n");
-    printf("  -A, --ai <text>  Analyze hardware using Groq AI with a prompt\n");
-    printf("  -a, --all        Show ALL hardware information\n");
-    printf("  -b, --battery    Show Battery information\n");
-    printf("  -c, --cpu        Show CPU information\n");
-    printf("  -g, --gpu        Show GPU information\n");
-    printf("  -h, --help       Show this help message\n");
-    printf("  -j, --json       Output in formatted JSON\n");
-    printf("  -m, --mainboard  Show Mainboard/System information\n");
-    printf("  -n, --network    Show Network interfaces information\n");
-    printf("  -O, --os         Show OS information\n");
-    printf("  -o, --output <f> Save output to a JSON file\n");
-    printf("  -r, --ram        Show RAM information\n");
-    printf("  -s, --storage    Show Storage/Disk information\n");
-    printf("  -S, --serial     Transmit data over serial protocol\n");
-    printf("  -w, --watch      Live refresh hardware data every second\n");
+    printf("  -h, --help           Show this help message\n");
+    printf("  -a, --all            Show ALL hardware information\n");
+    printf("  -b, --battery        Show Battery information\n");
+    printf("  -c, --cpu            Show CPU information\n");
+    printf("  -g, --gpu            Show GPU information\n");
+    printf("  -m, --mainboard      Show Mainboard/System information\n");
+    printf("  -n, --network        Show Network interfaces information\n");
+    printf("  -O, --os             Show OS information\n");
+    printf("  -r, --ram            Show RAM information\n");
+    printf("  -s, --storage        Show Storage/Disk information\n");
+    printf("  -A, --ai <prompt>    Analyze hardware using Groq AI with a prompt\n");
+    printf("  -S, --serial <port>  Transmit data over serial protocol\n");
+    printf("  -w, --watch          Live refresh hardware data every second\n");
+    printf("  -j, --json           Output in formatted JSON\n");
+    printf("  -o, --output <file>  Save output to a JSON file\n");
 }
