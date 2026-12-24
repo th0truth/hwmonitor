@@ -4,42 +4,59 @@
 #include "gpu.h"
 #include <dlfcn.h>
 
-static
-bool nvidia_parse_vram(GPU *gpu)
+static 
+bool nvml_open(void)
 {
-    void *lib = dlopen("libnvidia-ml.so.1", RTLD_LAZY);
-    if (lib == NULL) {
+    nvml.lib = dlopen("libnvidia-ml.so.1", RTLD_LAZY);
+    if (nvml.lib == NULL) {
         return false;
     }
 
-    init_fn         init        = (init_fn)dlsym(lib, "nvmlInit_v2");
-    shutdown_fn     shutdown    = (shutdown_fn)(dlsym(lib, "nvmlShutdown"));
-    handle_fn       get_handle  = (handle_fn)dlsym(lib, "nvmlDeviceGetHandleByPciBusId_v2");
-    memory_fn       get_memory  = (memory_fn)dlsym(lib, "nvmlDeviceGetMemoryInfo");
+    init_fn init    = (init_fn)dlsym(nvml.lib, "nvmlInit_v2");
+    nvml.shutdown   = (shutdown_fn)(dlsym(nvml.lib, "nvmlShutdown"));
+    nvml.get_handle = (handle_fn)dlsym(nvml.lib, "nvmlDeviceGetHandleByPciBusId_v2");
+    nvml.get_memory  = (memory_fn)dlsym(nvml.lib, "nvmlDeviceGetMemoryInfo");
+    nvml.get_temp   = (temp_fn)dlsym(nvml.lib, "nvmlDeviceGetTemperature");
 
-    if (!init || !shutdown || !get_handle || !get_memory || init() != 0) {
-        dlclose(lib);
+    if (!init || !nvml.shutdown || !nvml.get_handle || !nvml.get_memory || !nvml.get_temp || init() != 0) {
+        dlclose(nvml.lib);
+        memset(&nvml, 0, sizeof(nvml));
         return false;
     }
 
+    return true;
+}
+
+static
+void nvml_close(void)
+{
+    if (nvml.lib != NULL) {
+        nvml.shutdown();
+        dlclose(nvml.lib);
+        memset(&nvml, 0, sizeof(nvml));
+    }
+}
+
+static
+void nvidia_parse_vram(GPU *gpu)
+{
     nvmlDevice_t dev;
     nvmlMemory_t mem;
 
-    int ret = get_handle(gpu->pci_slot_name, &dev);
+    if (nvml.lib == NULL) {
+        return;
+    }
+
+    int ret = nvml.get_handle(gpu->pci_slot_name, &dev);
     
     if (ret == 0) {
-        ret = get_memory(dev, &mem);
+        ret = nvml.get_memory(dev, &mem);
     }
 
     if (ret == 0) {
         gpu->vram_total = mem.total;
         gpu->vram_used = mem.used;
     }
-
-    shutdown();
-    dlclose(lib);
-
-    return ret == 0 ? true : false;
 }
 
 static
@@ -119,7 +136,13 @@ void *gpu_parse_entry(const char *name)
 
 GPU **gpu_get_all(int *count)
 {
-    return (GPU **)sysfs_enumerate("/sys/class/drm", gpu_parse_entry, MAX_GPUS, count);
+    nvml_open();
+
+    GPU **gpus = (GPU **)sysfs_enumerate("/sys/class/drm", gpu_parse_entry, MAX_GPUS, count);
+
+    nvml_close();
+
+    return gpus;
 }
 
 void free_gpu(GPU *gpu)
