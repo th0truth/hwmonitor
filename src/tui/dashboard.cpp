@@ -11,6 +11,7 @@
 #include "tui/util.hpp"
 
 #include "cpu.h"
+#include "gpu.h"
 #include "battery.h"
 #include "mainboard.h"
 #include "ram.h"
@@ -236,6 +237,22 @@ ftxui::Component battery_panel(void)
 }
 
 static
+ftxui::Component gpu_panel(const GPUSampler &sampler)
+{
+    auto gpu_context = ftxui::Renderer([&sampler] {
+        ftxui::Elements cards;
+
+        for (const auto &gpu : sampler.latest()) {
+            cards.push_back(ftxui::text(gpu.name));
+        }
+
+        return ftxui::vbox(cards);
+    });
+
+    return make_window(gpu_context, "GPU");
+}
+
+static
 ftxui::Component os_panel(void)
 {
     auto os_context = ftxui::Renderer([] {
@@ -272,18 +289,19 @@ ftxui::Component os_panel(void)
     return make_window(os_context, "OPERATING SYSTEM");
 }
 
-ftxui::Component get_dashboard(const CPUSampler &sampler)
+ftxui::Component get_dashboard(const CPUSampler &cpu_sampler, const GPUSampler &gpu_sampler)
 {
     auto left_column = ftxui::Container::Vertical({
         cpu_panel(),
-        cpu_usage_panel(sampler),
+        cpu_usage_panel(cpu_sampler),
         mainboard_panel(),
         os_panel()
     });
 
     auto right_column = ftxui::Container::Vertical({
         ram_panel(),
-        battery_panel()
+        battery_panel(),
+        gpu_panel(gpu_sampler)
     });
 
     return ftxui::Container::Horizontal({
