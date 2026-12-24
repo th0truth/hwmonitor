@@ -40,6 +40,7 @@ static struct {
     handle_fn   get_handle;
     memory_fn   get_memory;
     temp_fn     get_temp;
+    power_fn    get_power;
 } nvml;
 
 typedef struct {
